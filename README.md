@@ -14,14 +14,16 @@
 > described here are gated on the owner's approval, and keys enter only
 > through secure entry (this kit carries key names only, never values).
 
-**Version 1.0.0** · Repo: `plunderandriffle/award-level-website-rebuild-kit` ·
+**Version 1.0.1** · Repo: `plunderandriffle/award-level-website-rebuild-kit` ·
 **Lane:** Lane 1 — the unchanged house Space sells on the house shelf via
 the seller's affiliate link ($19 floor). A genuine rebuild is the buyer's
 own product on their own Whop (Lane 2). **Price: $19 one-time on Whop —
-PLANNED, checkout pending.** No Whop product exists for this Space yet
-(verified live 2026-12-07: 37 products, zero for this Space), so there is
-no checkout URL in this kit — never invent one. Purchases grant ACCESS
-ONLY; no credit bundle is included (the 950-credit bundle is retired).
+LIVE.** Whop product `prod_Bo6Nk52jE41wo`, plan `plan_6Ge6EloUIEBMN`
+(one-time, $19.00), created 2026-12-07. Checkout:
+https://whop.com/checkout/plan_6Ge6EloUIEBMN · Landing page:
+https://www.plunderandriffle.com/award-level-website-rebuild (verified
+live 2026-12-07). Purchases grant ACCESS ONLY; no credit bundle is
+included (the 950-credit bundle is retired).
 
 ## What this Space does
 
@@ -58,8 +60,9 @@ Binding conditions on that approval concern the two finished *films* only
 (the whiteboard explainer's para-5 line and the Ep14 episode outro still
 carry the unqualified "$19 on Whop" line in their rendered MP4s): both
 must be re-recorded before either film is hosted anywhere or linked
-publicly. The films are not in this kit, and this kit states the price as
-planned, never as live.
+publicly. The films are not in this kit. (The price was stated as planned
+in v1.0.0, before the Whop product existed; v1.0.1 corrects it to LIVE —
+see the header.)
 
 ## What is in this kit
 
@@ -77,7 +80,7 @@ planned, never as live.
 | `source/` | The Space's working tree: React client, server actions, Drizzle migrations, `space.json`. SDK vendored at `source/vendor/space-sdk.tgz`. |
 | `templates/per-rebuild-BUILD-PROMPT.template.md` | The per-rebuild agent-handoff skeleton the Space ships with every delivery (placeholders filled from that rebuild's record only). |
 | `screenshots/` | Real captures of the live delivered result page (desktop, mobile, full-page) + a README naming the one honest gap. |
-| `VERSION` | `1.0.0`. Bumps are new versions, never silent edits to a shipped kit. |
+| `VERSION` | `1.0.1`. Bumps are new versions, never silent edits to a shipped kit. |
 | `MANIFEST.json` | sha256 + byte size for every content file. Recompute and compare before relying on a copy. |
 
 ## The Space as audited (2026-12-07)
@@ -198,10 +201,12 @@ never a gate on the brief, the rebuild, or the delivery.
 - **Space shell screenshots.** See `screenshots/README.md` — result-view
   captures are real; shell home/detail captures were not preserved by the
   inspection that verified them. The exact UI source is in the kit.
-- **Price / checkout.** $19 one-time is the **planned** price. No Whop
-  product, no checkout URL exists yet; the Whop product is a separate
-  outward stage. Any checkout URL must come from a live read-back of the
-  real product — never from this kit.
+- **Price / checkout.** $19 one-time, **LIVE** on Whop: product
+  `prod_Bo6Nk52jE41wo`, plan `plan_6Ge6EloUIEBMN`, checkout
+  https://whop.com/checkout/plan_6Ge6EloUIEBMN — read back live from the
+  real product 2026-12-07, never invented. Note: no real purchase has yet
+  exercised pay → access → kit end-to-end; that delivery proof is still
+  owed (a house test purchase).
 
 ## Kit deviations from the live Space tree
 

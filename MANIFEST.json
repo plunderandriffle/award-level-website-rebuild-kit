@@ -1,6 +1,6 @@
 {
   "repo": "plunderandriffle/award-level-website-rebuild-kit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "generated": "2026-12-07",
   "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ began as a verbatim export of the live Award-Level Website Rebuild Space working tree and carries the documented kit deviations (README \"Kit deviations\"): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz), and source/space.json still shows the older 30m backstop interval while the live record says daily 12:07 PM EST (README Unverified). No owner rows travel: no app.db, no test rows, no seed data. Recompute and compare before relying on a copy.",
   "files": {
@@ -29,8 +29,8 @@
       "bytes": 3779
     },
     "README.md": {
-      "sha256": "be20bbb3d385dcc75798c3dcb7ab384d07de980f7d11ad45e769fb8c7d8ca6a5",
-      "bytes": 15957
+      "sha256": "5ab7ad232f90fc4aa5c80a550427548ae11484e7a5db238c035a4ca46f5ca27f",
+      "bytes": 16227
     },
     "SCHEMA.md": {
       "sha256": "c72f13e4150344709754eba8b745da7a711ba4d11c90edb3e5c12276bcfdf20e",

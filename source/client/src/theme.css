@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+/* Design Engine kit tokens — copied VERBATIM from
+   ~/workspace/design-engine/kit/tokens.css (warm skin, codified
+   2026-12-05; master contract ~/workspace/design-engine/DESIGN.md).
+   If a value ever needs to change, it changes in the kit first and is
+   re-copied here — never edited locally into drift. */
+:root {
+  color-scheme: light;
+  --color-paper: #FBFAF7; --color-ink: #1E2B24; --color-green: #234434; --color-green-deep: #16281F;
+  --color-muted: #5F6D63; --color-border: #E3DED2; --color-accent-pale: #E7EFE4; --color-card: #FFFFFF;
+  --color-on-dark: #F4F2EC; --color-btn-ink: #FDFDFB;
+  --color-success: #2E7D4F; --color-danger: #C0392B; --color-focus: #234434;
+  --color-surface-dark: #1E2B24; --color-border-dark: #2A3B31; --color-steel-on-dark: #B9C4BC;
+  --color-danger-on-dark: #E88B7D;
+  --shadow-warm: 0 8px 25px rgba(30,43,36,.10);
+  --radius-card: 16px;
+
+  /* Semantic tokens map onto the kit tokens above — no local values. */
+  --bg: var(--color-paper);
+  --surface: var(--color-card);
+  --surface-alt: var(--color-accent-pale);
+  --text: var(--color-ink);
+  --dim: var(--color-muted);
+  --border: var(--color-border);
+  --accent: var(--color-green);
+  --accent-deep: var(--color-green-deep);
+  --accent-text: var(--color-btn-ink);
+  --accent-pale: var(--color-accent-pale);
+  --notice: var(--color-accent-pale);
+  --success: var(--color-success);
+  --danger: var(--color-danger);
+  --radius: var(--radius-card);
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* Dark scheme derived from the kit's own dark-surface tokens
+   (green-deep canvas, surface-dark cards, border-dark, steel-on-dark). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: var(--color-green-deep);
+    --surface: var(--color-surface-dark);
+    --surface-alt: var(--color-border-dark);
+    --text: var(--color-on-dark);
+    --dim: var(--color-steel-on-dark);
+    --border: var(--color-border-dark);
+    --accent: var(--color-accent-pale);
+    --accent-text: var(--color-green-deep);
+    --notice: var(--color-border-dark);
+    --danger: var(--color-danger-on-dark);
+  }
+}
+
+body { font-family: var(--font-sans); }
+.font-display { font-family: var(--font-serif); }
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}

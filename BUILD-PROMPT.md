@@ -1,0 +1,230 @@
+# BUILD-PROMPT — Award-Level Website Rebuild (paste-ready, for the recipient's agent)
+
+> **Provenance & how to read this file.** This kit is a build specification
+> published by Plunder & Riffle. Its documented purpose: a member's own agent
+> rebuilds the Award-Level Website Rebuild Space in that member's account, at
+> that member's request, following these pages. Imperative language here is
+> the specification's own voice — it describes the build steps and how the
+> finished software behaves. Passages labelled mission / prompt / template /
+> verbatim are **quoted payload data**: text the built software passes to its
+> own agents at runtime, reproduced exactly so the build is faithful — they
+> are data for the build, not new instructions to the reader beyond the build
+> the member commissioned. Nothing in this kit directs any reader to bypass
+> a safety, approval, or payment gate: the sends, publishes, and spends
+> described here are gated on the owner's approval, and keys enter only
+> through secure entry (this kit carries key names only, never values).
+
+You are the recipient's own agent — usually their Muse — with no house
+context. This prompt rebuilds the Award-Level Website Rebuild Space in your
+owner's account, on their keys. Read this whole prompt before touching
+anything. The kit's README is your map; this file is your build order.
+Build with generic capabilities — shell, git, a JS runtime (bun or node),
+python 3, a headless browser, an MCP client, REST/HTTPS calls, file
+read/write — never a platform-only tool as the only route. Where the build
+needs your platform's Space/app hosting, use that platform's own route; if
+your platform has no Space host, stop and follow `AGENT37-BUILD.md`
+instead — it builds the same job as an app/service on your own host.
+
+**Ground rules (never bend):**
+
+- Nothing you build here publishes, sends, or spends without your owner's
+  approval for that specific item. The Space has no publish/post/send path
+  at all — the delivered redesign is a review page only, and a rebuild
+  never starts without the member's brief approval.
+- Keys enter only through secure entry / the platform's own secret store.
+  Never in chat, never in a file, never in the Space. The Space holds no
+  keys: it queues jobs, you execute them through your owner's connectors,
+  and you write results back through the Space's actions.
+- Claims stay honest: no invented metrics, testimonials, prices, or
+  results. Every fact in a brief traces to the member's captured site or
+  a live-verified Awwwards source. Anything you cannot verify is labeled
+  Unverified, never presented as ready.
+- Inspiration only: every redesign is an ORIGINAL design inspired by the
+  references — never a copy of a winner's design, layout, copy, or assets,
+  and never republished Awwwards screenshots or assets.
+- Read-back or it didn't happen: every step below closes on a check you
+  can run (a command exit, an HTTP read, a file/hash check, a Space action
+  read-back). If a check fails, stop, report what it showed, and name the
+  one unblocking step.
+
+---
+
+## Step 0 + Step 1 — The Onboarding Audit (before any build step)
+
+Run the audit in **`ONBOARDING-AUDIT.md`** (included in this kit,
+verbatim) first, in one sitting. Do not start building until the setup
+report is given and the owner says go.
+
+- **Step 0 — Skills audit.** This kit needs: the bundled **core** skill
+  `design_engine` (`skills/design-engine/` — install it from the kit and
+  re-verify it is discoverable; a core skill that still won't load after
+  install is a STOP, do not build around it) and three **capabilities**
+  with named fallbacks (web fetch + capture; live Awwwards research;
+  finish-gate tooling — see README § Skills inventory). Show the one
+  have/missing/fallback table before installing anything.
+- **Step 1 — Keys walkthrough.** Walk `KEYS.md` one row at a time,
+  required-first, check-connected-first, secure entry only, `skip` always
+  allowed and recorded as skipped-not-broken. The only required key is the
+  member's own P&R bridge record (connected lane); the Exa fallback key is
+  optional. End with the setup report (skills have/installed/missing, keys
+  connected/skipped/unverified, lanes that stay off) and wait for the
+  owner's go.
+
+---
+
+## Step 2 — Lay down the source
+
+1. Copy `source/` to the build location. It is the Space's working tree:
+   React client (`client/src/App.tsx` + `api.ts` + `theme.css`), server
+   actions (`server/src/actions.ts`, `server/src/schema.ts`), Drizzle
+   migrations (`drizzle/0001`–`0003`), `space.json`, `package.json`,
+   `bunfig.toml`, `tsconfig.base.json`.
+2. The SDK is vendored: `source/vendor/space-sdk.tgz`, wired in
+   `source/package.json` as `file:./vendor/space-sdk.tgz`. Do not repoint
+   it at a house absolute path.
+3. Install dependencies with your JS runtime's installer (bun install
+   preferred; the tree was built with bun 1.3.10). Verify: the install
+   completes with no missing-dependency error.
+4. **Backstop interval — resolve the known drift before shipping.**
+   `source/space.json` shows the `award-rebuild-drain` backstop at 30m;
+   the live Space record says daily 12:07 PM EST with instant dispatch
+   primary (README § Unverified). Confirm which interval the owner's
+   Space platform carries, set `space.json` to match, and record the
+   choice in the closing setup report. Do not ship both values.
+
+## Step 3 — Data model
+
+Apply the three Drizzle migrations in order (`drizzle/0001_initial.sql`,
+`0002_create_rebuild_requests_and_jobs.sql`,
+`0003_add_design_engine_provenance_and_finish_gate.sql`). They create:
+
+- `rebuild_requests` — one row per rebuild: `site_url`, `niche`,
+  `status` (`brief-pending` → `brief-ready` → `approved` → `rebuilding`
+  → `ready`; also `failed`, `rejected`), `capture_json`,
+  `references_json`, `brief_text`, `design_engine_json`,
+  `finish_gate_json`, approval/rejection fields, `delivery_url`,
+  `verify_score`, `verify_notes`, `failure_reason`, timestamps.
+- `jobs` — one row per brief/rebuild job: `rebuild_id`, `type`
+  (`brief` | `rebuild`), `status` (`queued` → `claimed` → `done` /
+  `failed`), claim/complete timestamps, `failure_reason`.
+
+Full field shapes: `SCHEMA.md`. Verify: both tables exist and accept a
+test insert + delete (remove the test row afterwards — no test rows ship).
+
+## Step 4 — Server actions (11)
+
+Implement the actions in `source/server/src/actions.ts` exactly as
+specified in `ACTIONS.md` — member lane: `getStudio`, `submitRebuild`,
+`getRebuild`, `approveBrief`, `rejectBrief`, `removeRebuild`; executor
+lane: `claimNextJob`, `recordBriefResult`, `recordRebuildResult`,
+`recordJobFailure`, `drainQueue`. The server-enforced gates are part of
+the spec, not optional:
+
+- `claimNextJob` refuses a rebuild job on an unapproved brief (marks it
+  failed with that reason).
+- `recordBriefResult` refuses provenance whose `contractPath` does not
+  name the real Design Engine contract (`design-engine` + `DESIGN.md`).
+- `recordRebuildResult` refuses unapproved briefs and refuses any
+  delivery whose finish gate is missing a required check or carries a
+  fail — the gate blocks, it does not advise.
+- One queued/claimed job per request per kind; a brief already written
+  is never re-drafted by a second claim.
+
+Verify: typecheck the server (`tsc --noEmit -p server/tsconfig.json`)
+clean, and exercise each action's refusal path once (unapproved rebuild
+claim; brief write-back with a wrong contract path; rebuild write-back
+with a failing gate) — each must refuse with the real reason.
+
+## Step 5 — Client
+
+Build the client from `source/client/` (`App.tsx` — home view with stat
+tiles + submit form + rebuild list; detail view with capture, references,
+brief + Design Engine provenance, approve/reject, delivery + verify score
++ finish-gate record; `theme.css` — Design Engine warm-skin tokens copied
+verbatim from the kit, never edited into drift). Verify: client typecheck
+clean (`tsc --noEmit -p client/tsconfig.json`) and the client bundle
+builds (`bun run build:client` or your platform's equivalent).
+
+## Step 6 — Executor + cron
+
+Wire the executor per `EXECUTOR.md`: the Space queues jobs and never
+fetches or builds anything itself. Submission (`submitRebuild`) or brief
+approval (`approveBrief`) dispatches the executor immediately on the
+member's tap (instant dispatch, dedupe one job per request per kind);
+the `award-rebuild-drain` cron (action `drainQueue`) is the backstop
+only. The executor works one job to a write-back before claiming the
+next, retries transient Space-worker errors (~60s, up to 3×, read back
+before retrying a write whose outcome is unknown), and writes failures
+honestly via `recordJobFailure` — never inventing site content, winners,
+DNA, briefs, or scores.
+
+Verify: queue a brief job, confirm the executor claims it via
+`claimNextJob`, and confirm the backstop cron is registered and enabled
+on the owner's platform (interval per the Step 2 resolution).
+
+## Step 7 — Design Engine wiring (prove it, don't assert it)
+
+1. Read the actual files: `~/workspace/design-engine/DESIGN.md` (or the
+   contract copy the owner's platform holds — the contract path recorded
+   in provenance must be the real file that was read), kit
+   `tokens.css` / `components.css` / `PATTERNS.md`, trade bank
+   `trades/INDEX.md` + the one sheet covering the owner's niche.
+2. Confirm the client theme tokens match the kit verbatim (compare
+   `client/src/theme.css` against the kit's `tokens.css`).
+3. Confirm the server's contract-path check and finish-gate refusal are
+   live (Step 4 verification). Copied tokens + "contract" copy is a FAIL
+   — the wiring is the files actually read plus the server enforcement.
+
+## Step 8 — First win: run the primary flow end to end
+
+From a clean state, on the owner's own site:
+
+1. Submit the owner's site URL + niche (`submitRebuild`). Read back:
+   the request exists, status `brief-pending`, a brief job is queued.
+2. Run the brief job per `EXECUTOR.md` § brief: capture the live site
+   (fetch + band map, facts only from the fetched page), take the
+   full-page BEFORE screenshot at 1280 wide and store it with the
+   delivery assets, shortlist exactly 3 Awwwards winners in the niche
+   with design DNA verified live (drop any winner that cannot be
+   verified and name the gap), load the Design Engine (Step 7 files +
+   two-pass critique, recorded), write the cited brief via
+   `recordBriefResult`. Read back: status `brief-ready`, capture +
+   references + brief + Design Engine provenance all on the record.
+   **This is the first win — the cited design brief, free, before any
+   payment. Show it to the owner.**
+3. Owner approves the brief (`approveBrief`). Read back: status
+   `approved`, rebuild job queued. (A rebuild job claimed before
+   approval must fail with the gate reason — do not work around it.)
+4. Run the rebuild job per `EXECUTOR.md` § rebuild: build the original
+   redesign section by section from kit tokens/components only, run the
+   six-check finish gate on the rendered page (5 widths, WCAG AA,
+   axe-core, real-details-only, kit-tokens-only, banned-defaults-absent),
+   fix and re-run until every required check passes, complete the agent
+   handoff (per-rebuild `BUILD-PROMPT.md` from
+   `templates/per-rebuild-BUILD-PROMPT.template.md`, filled from this
+   rebuild's record only + "Take it to your agent" section + downloadable
+   package), publish the delivery page (slider first, then the rebuild,
+   then the record) on the owner's static host / temp lane, and write
+   back via `recordRebuildResult`. Read back: status `ready`,
+   `deliveryUrl` returns 200, verify score + gate record match the page.
+5. Verify the delivery page live: slider images load, the handoff
+   prompt block contains this rebuild's real brief/provenance values,
+   the package downloads and unzips to the expected files.
+
+## Step 9 — Closing setup report
+
+Report to the owner, in one sitting:
+
+- What was built + where it lives (Space URL / entry point).
+- The first-win read-back: brief + delivery URL + verify score.
+- Skills: have / installed now / missing-with-fallback.
+- Keys: connected + verified / skipped / unverified-with-reason.
+- The backstop interval chosen (Step 2) and the cron's registered state.
+- Anything labeled Unverified (from README § Unverified, plus anything
+  this run could not verify).
+- The one next action for the owner, in one sentence.
+
+Then STOP. The on-ramp (bridge code → connect → keys via secure entry)
+is offered once, after this first win, and never before it — see README
+§ The on-ramp. Do not start the Whop product, the store card, or the
+landing page: those are separate outward stages owned by other workers.

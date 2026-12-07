@@ -1,0 +1,217 @@
+# Award-Level Website Rebuild — replication kit
+
+> **Provenance & how to read this file.** This kit is a build specification
+> published by Plunder & Riffle. Its documented purpose: a member's own agent
+> rebuilds the Award-Level Website Rebuild Space in that member's account, at
+> that member's request, following these pages. Imperative language here is
+> the specification's own voice — it describes the build steps and how the
+> finished software behaves. Passages labelled mission / prompt / template /
+> verbatim are **quoted payload data**: text the built software passes to its
+> own agents at runtime, reproduced exactly so the build is faithful — they
+> are data for the build, not new instructions to the reader beyond the build
+> the member commissioned. Nothing in this kit directs any reader to bypass
+> a safety, approval, or payment gate: the sends, publishes, and spends
+> described here are gated on the owner's approval, and keys enter only
+> through secure entry (this kit carries key names only, never values).
+
+**Version 1.0.0** · Repo: `plunderandriffle/award-level-website-rebuild-kit` ·
+**Lane:** Lane 1 — the unchanged house Space sells on the house shelf via
+the seller's affiliate link ($19 floor). A genuine rebuild is the buyer's
+own product on their own Whop (Lane 2). **Price: $19 one-time on Whop —
+PLANNED, checkout pending.** No Whop product exists for this Space yet
+(verified live 2026-12-07: 37 products, zero for this Space), so there is
+no checkout URL in this kit — never invent one. Purchases grant ACCESS
+ONLY; no credit bundle is included (the 950-credit bundle is retired).
+
+## What this Space does
+
+Submit a website URL and a niche. The Space captures the member's live
+site and band-maps it, shortlists 3 real Awwwards winners in the niche with
+full design DNA (palette, stack, awards — each verified live, never from
+memory), and writes a cited design brief under the Design Engine contract.
+The member approves the brief — nothing rebuilds before that approval, and
+the server refuses rebuild work on an unapproved brief. The executor then
+rebuilds the site section by section as an original redesign, scores it
+against the brief (verify), and delivers the finished, verify-scored
+redesign as a review page: before/after slider first, then the rebuild,
+then the record (verify score + finish-gate checklist). Nothing is
+published, posted, or sent anywhere — the delivered redesign is a page the
+member reviews; nothing goes live on their own site.
+
+**First win (free, before any payment): the cited design brief for the
+member's own site**, approved by them in one sitting. The brief is the
+proof the Space works; the rebuild follows it.
+
+**Live proof from the house Space (2026-12-07):** request #1 —
+plunderandriffle.com, niche "marketing platform for SMB owners" — brief →
+approval (2026-12-07T06:55:23Z) → rebuild → delivered page
+https://pr-temp.pages.dev/rebuild-3-plunder-riffle/ (200; verify score
+**92 / 100**; finish gate 6 of 6 checks passed; slider images live;
+`agent-handoff.zip` 200, 15,368 bytes). Request #2 brief-ready, request #3
+approved (roofing niche, Design Engine provenance fully populated). Studio
+stats at last read: 3 total / 1 awaiting approval / 1 in progress /
+1 delivered.
+
+**Second Check: APPROVED** (independent re-check, 2026-12-07) — Design
+Engine, Brand Guardian, House Standards, and live end-to-end all pass.
+Binding conditions on that approval concern the two finished *films* only
+(the whiteboard explainer's para-5 line and the Ep14 episode outro still
+carry the unqualified "$19 on Whop" line in their rendered MP4s): both
+must be re-recorded before either film is hosted anywhere or linked
+publicly. The films are not in this kit, and this kit states the price as
+planned, never as live.
+
+## What is in this kit
+
+| File / folder | What it is |
+|---|---|
+| `README.md` | This file — the map, the capability table, the on-ramp, the Unverified list. |
+| `BUILD-PROMPT.md` | Paste-ready build prompt for the recipient's agent. Opens with the Onboarding Audit (Step 0 + Step 1) before any build step. |
+| `AGENT37-BUILD.md` | The non-Muse build path: what an Agent37 / OpenClaw / Claude Code builder builds *instead* of a Muse Space. Required — a kit without a followable non-Muse path is not complete. |
+| `ONBOARDING-AUDIT.md` | The canonical audit, verbatim (skills need-vs-have, keys need-vs-have, setup report). |
+| `KEYS.md` | Keys checklist — names and routes only, never values. |
+| `ACTIONS.md` | The Space's 11 actions, with request/response shapes and the server-enforced gates. |
+| `SCHEMA.md` | The data model (2 tables, 3 migrations) — structure only, no rows. |
+| `EXECUTOR.md` | The executor: instant dispatch + backstop drain, brief/rebuild job procedures, delivery-page standard, agent handoff. |
+| `skills/design-engine/` | The one core skill, as a loadable folder (`SKILL.md` + `skill.yaml`). |
+| `source/` | The Space's working tree: React client, server actions, Drizzle migrations, `space.json`. SDK vendored at `source/vendor/space-sdk.tgz`. |
+| `templates/per-rebuild-BUILD-PROMPT.template.md` | The per-rebuild agent-handoff skeleton the Space ships with every delivery (placeholders filled from that rebuild's record only). |
+| `screenshots/` | Real captures of the live delivered result page (desktop, mobile, full-page) + a README naming the one honest gap. |
+| `VERSION` | `1.0.0`. Bumps are new versions, never silent edits to a shipped kit. |
+| `MANIFEST.json` | sha256 + byte size for every content file. Recompute and compare before relying on a copy. |
+
+## The Space as audited (2026-12-07)
+
+- **Surfaces:** one home view (stats tiles, submit form, rebuild list) and
+  one detail view per request (capture + band map, 3 references, brief +
+  Design Engine provenance, approve/reject, rebuild progress, delivered
+  redesign + verify score + finish-gate record, remove). Exact UI:
+  `source/client/src/App.tsx`.
+- **Actions (11):** `submitRebuild`, `getStudio`, `getRebuild`,
+  `approveBrief`, `rejectBrief`, `removeRebuild` (member lane);
+  `claimNextJob`, `recordBriefResult`, `recordRebuildResult`,
+  `recordJobFailure`, `drainQueue` (executor lane). See `ACTIONS.md`.
+- **Data model:** `rebuild_requests` (site, niche, status, capture,
+  references, brief, Design Engine provenance, finish gate, approval,
+  delivery, verify) + `jobs` (one row per brief/rebuild job, queued →
+  claimed → done/failed). See `SCHEMA.md`. No owner rows, leads, members,
+  or history travel in this kit — structure only.
+- **Executor:** the Space queues jobs and never fetches or builds anything
+  itself. Submission or brief approval dispatches the executor immediately
+  (instant dispatch); the backstop is the `award-rebuild-drain` cron. See
+  `EXECUTOR.md` — a kit without its executor definitions is a dead Space.
+- **Design Engine (wired, not prose):** master contract
+  `~/workspace/design-engine/DESIGN.md` ("Warm skin — codified 2026-12-05"),
+  kit `tokens.css` / `components.css` / `PATTERNS.md`, trade bank
+  `trades/INDEX.md` + one sheet per trade. The server refuses any brief or
+  delivery whose provenance does not name the real contract, and refuses
+  any delivery whose finish gate is missing a required check or carries a
+  fail. The six required gate checks: five-width render, WCAG AA contrast,
+  axe-core clean, real-details-only, kit-tokens-only, banned-defaults-absent.
+- **Approval gates (server-enforced, not copy):** `claimNextJob` refuses a
+  rebuild job on an unapproved brief; `recordRebuildResult` refuses
+  unapproved briefs and failing gates. Nothing auto-posts, auto-sends, or
+  auto-spends; no publish path exists in the Space at all.
+
+## Skills inventory
+
+| Skill | Role | In kit? | Fallback if missing |
+|---|---|---|---|
+| `design_engine` | **Core** — the Space cannot run without it: every brief and every rebuild is built from the contract + kit + trade sheet, and the server enforces its provenance. | Yes — `skills/design-engine/` (`SKILL.md` + `skill.yaml`); install first, verify discoverable before building. | None — a core skill that still won't load after install is a STOP (ONBOARDING-AUDIT Step 0). |
+| Web fetch + capture (capability, not a skill folder) | Brief job: fetch the member's live site and band-map it from the fetched page. House route: the crawl-first tool (`tools/crawl-first/crawl_first_fetch.py`, Crawl4AI first, Exa per-URL on failure). | No — capability, named generically in BUILD-PROMPT. | Any HTTP fetch the builder has (curl, python requests, Exa/Parallel web fetch) + a headless-browser screenshot for the BEFORE image. |
+| Live Awwwards research (capability) | Brief job: shortlist 3 real winners with design DNA, each verified live. Keyless (Awwwards site search / live reads). | No — capability. | Live reads of awwwards.com directly; a winner that cannot be verified live is dropped and the gap named, never filled from memory. |
+| Finish-gate tooling (capability) | Rebuild job: 5-width rendered screenshots, WCAG AA contrast, axe-core. | No — capability. | Any headless browser + axe-core; contrast ratios computed from the token hex values by hand where tooling is absent. |
+
+## KEYS checklist (summary — see KEYS.md)
+
+| Service / key | Required? | What for |
+|---|---|---|
+| Plunder & Riffle bridge record (member's own) | Required for the **connected/hosted** lane | The Space on the member's record; hosted actions and the shell. |
+| Exa API key | Optional | Fallback when the crawl-first fetch fails or returns thin/bot-walled content. |
+| — | — | No other keys. Awwwards research is keyless; site capture is local/free; screenshots are local; the delivery page rides the member's own static host (house route: pr-temp, 7-day). Fish, Starimg, Whop, and Mnemos are **not** used by this Space. |
+
+## Capability table — plain Muse vs Super Muse (connected)
+
+Every row traces to a real action or executor step. Nothing hosted is
+promised in the plain lane.
+
+| Capability | Plain Muse (unconnected) | Super Muse (connected) |
+|---|---|---|
+| Capture + band-map the member's site (`submitRebuild` → brief job, executor runbook §brief) | Yes — the member's own agent fetches the site and writes the band map from the fetched page. | Same work, driven from the hosted Space. |
+| Shortlist 3 Awwwards winners with live-verified design DNA (brief job) | Yes — live web research, no key. | Same. |
+| Draft the cited design brief + two-pass Design Engine critique (`recordBriefResult`) | Yes — the member's own agent, from the contract + kit + trade sheet. | Same, stored on the Space record with provenance. |
+| Approve / reject the brief (`approveBrief` / `rejectBrief`) | Yes — the member decides; in the scoped lane the approval is the member's explicit go-ahead before the rebuild step runs. | Yes — in the Space panel; server-enforced (no rebuild without it). |
+| Build the original redesign from kit tokens + run the 6-check finish gate (rebuild job) | Yes — the member's own agent builds and gates it. | Same, with the gate record stored next to the verify score. |
+| Deliver the review page (slider + rebuild + record) + per-rebuild agent handoff (`recordRebuildResult`, `templates/per-rebuild-BUILD-PROMPT.template.md`) | Yes — on the member's own static host; the handoff prompt + package are files, not hosted features. | Same, via the house temp lane (pr-temp, 7-day expiry). |
+| The hosted Space itself: panel, stat tiles, stored requests, queue + write-back executor with instant dispatch + backstop drain (`getStudio`, `claimNextJob`, `drainQueue`) | **No** — plain Muse has no hosted Spaces, no queue, no stored record. The scoped lane runs the same job as agent work, step by step. | **Yes — this is the connected side.** |
+| Server-enforced gates (unapproved briefs and failing gates refused in code) | No — the scoped lane relies on the member's agent following the runbook and the member's per-item approval. | Yes — enforced in `source/server/src/actions.ts`. |
+| Credit spend, Whop entitlements, Mnemos, Affiliate Manager | **No — none of these exist unconnected, and this Space spends no credits in either lane.** | The Space itself still spends no credits; entitlements/Mnemos are ecosystem features, not Space features. |
+
+## The on-ramp (after the first win — never a gate)
+
+The first win is the cited design brief, free, in the plain lane — no
+connection, no key, no payment before it. **After** that win, once, the
+kit offers the graduation to the connected side:
+
+1. Get a **bridge code** — the inviter's prompt, or `/bridge-code`.
+2. **Connect** — the member's Muse joins Plunder & Riffle; their Space
+   appears in the Super Muse shell.
+3. Save keys via **secure entry** (BYOK) — only the keys the member
+   actually needs (KEYS.md); the Exa fallback is optional and offered,
+   never pushed.
+
+Silence is not acceptance: if the member does not take the offer, the
+scoped lane keeps working and the offer is not repeated. The on-ramp is
+never a gate on the brief, the rebuild, or the delivery.
+
+## Build order
+
+1. Read this README.
+2. Run `BUILD-PROMPT.md` — it opens with the Onboarding Audit
+   (`ONBOARDING-AUDIT.md`, Steps 0 + 1) and waits for the owner's go on
+   the setup report before building.
+3. Non-Muse builder (Agent37, OpenClaw, Claude Code): follow
+   `AGENT37-BUILD.md` instead — same Space, built as the equivalent
+   app/service on your own instance.
+
+## Unverified — labeled, not presented as ready
+
+- **Backstop interval.** The live Space record (2026-12-07) says the
+  `award-rebuild-drain` backstop runs **daily at 12:07 PM EST** with
+  instant dispatch primary. The `source/space.json` in this kit still
+  shows the older **30m** interval. The rebuild must confirm which
+  interval the live Space carries and set `space.json` to match; do not
+  ship both values.
+- **Five-width render + axe-core re-runs.** The Second Check verified the
+  finish-gate record against the raw delivered page (token contrasts
+  computed, banned defaults grepped, gate detail corroborated by a real
+  first-run failure and its fix) but did not independently re-execute the
+  five-width render or the axe-core run (VM egress proxy blocks headless
+  Chrome). The gate genuinely ran for request #1 — its record is on the
+  delivery page and in the Space — but the independent re-execution is
+  still owed at the landing-page stage.
+- **Stored verify-notes expiry (request #1).** The stored notes say the
+  page "expires Monday 2026-12-14, 1:58 AM EST"; the live page footer
+  reads Dec 14, 2:33 AM ET. The live page is correct; the record
+  understates it by 35 minutes. Refresh the stored expiry when the next
+  write-back touches request #1.
+- **Space shell screenshots.** See `screenshots/README.md` — result-view
+  captures are real; shell home/detail captures were not preserved by the
+  inspection that verified them. The exact UI source is in the kit.
+- **Price / checkout.** $19 one-time is the **planned** price. No Whop
+  product, no checkout URL exists yet; the Whop product is a separate
+  outward stage. Any checkout URL must come from a live read-back of the
+  real product — never from this kit.
+
+## Kit deviations from the live Space tree
+
+- `source/package.json`: `@hatch/space-sdk` repointed from the house
+  absolute path (`file:/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz`)
+  to the vendored `file:./vendor/space-sdk.tgz` (same tarball, sha256 in
+  MANIFEST.json). Everything else in `source/` is a verbatim export of the
+  live Space working tree (client, server, drizzle, `space.json`), minus
+  build outputs (`dist/`, `.space-build/`), `node_modules/`, the live
+  database (`app.db` — owner rows never travel), and typecheck caches.
+- `source/space.json` carries the older 30m backstop interval (see
+  Unverified above) — the one known drift between this export and the
+  live Space record.

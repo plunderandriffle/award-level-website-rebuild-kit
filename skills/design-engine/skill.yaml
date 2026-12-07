@@ -1,0 +1,5 @@
+name: design_engine
+title: Design Engine — contract, trade bank, and component kit
+description: Build pages, Spaces, and client sites from the Design Engine — master contract DESIGN.md, kit tokens/components/patterns, and the trades bank — never from a blank canvas or raw generator output. Two-pass critique, kit-only builds, and the screenshot + 5-width finish gate before handoff.
+category: Design
+include_in_prompt: false

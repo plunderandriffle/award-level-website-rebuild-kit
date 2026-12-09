@@ -1,43 +1,43 @@
 {
   "repo": "plunderandriffle/award-level-website-rebuild-kit",
-  "version": "1.0.1",
-  "generated": "2026-12-07",
-  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. source/ began as a verbatim export of the live Award-Level Website Rebuild Space working tree and carries the documented kit deviations (README \"Kit deviations\"): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz), and source/space.json still shows the older 30m backstop interval while the live record says daily 12:07 PM EST (README Unverified). No owner rows travel: no app.db, no test rows, no seed data. Recompute and compare before relying on a copy.",
+  "version": "1.1.0",
+  "generated": "2026-12-09",
+  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. v1.1.0: source/ re-exported verbatim from the live Award-Level Website Rebuild Space (platform v33) on 2026-12-09 \u2014 migrations 0001-0005 (0004 SEO baseline + gate, 0005 no-website social lane), 12 actions incl. submitSocialBuild, space.json matching live (backstop 30m, drift resolved). Documented kit deviations (README \"Kit deviations\"): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz), drizzle meta/ journal not carried, bundled skills carry the seo-gaps scanner script but not house retest tooling, frontend-design skill.yaml restates its frontmatter. No owner rows travel: no app.db, no test rows, no seed data. Recompute and compare before relying on a copy.",
   "files": {
     "ACTIONS.md": {
-      "sha256": "65d3cea3ae521a2b8af9fdf15967f254043ad1481b02f76c12b1186102dca557",
-      "bytes": 5808
+      "sha256": "2c582267e55b37dfee1c156fa4c3255a678b455cc7bc379a4b42270a1470b9ce",
+      "bytes": 10620
     },
     "AGENT37-BUILD.md": {
-      "sha256": "732a5bdac512ac2cb28bc8ca0ec235bd9f95293045bd7fbf07ad47d0a138abcc",
-      "bytes": 9403
+      "sha256": "12567575c4f4ccb5ffab7cdff2802a9896b0f9fba11a4534cd397809e8959357",
+      "bytes": 10247
     },
     "BUILD-PROMPT.md": {
-      "sha256": "76436acb2a5b2b63de986a86fd53637d42185086041a13c2c9159dbb6e611e1f",
-      "bytes": 12787
+      "sha256": "7bb5cc6dcd25dc26f109ba68e490000a2c6abd6414913fbda7c6f26b1bb72639",
+      "bytes": 16436
     },
     "EXECUTOR.md": {
-      "sha256": "c944e435533b32488323a2b417e01eee16c7d3ad58f4176e47d68578a848cb08",
-      "bytes": 10938
+      "sha256": "6b21d00b6ea131fed16227ffbbee4bc04b0f53edf167e9c26506627c867afd9b",
+      "bytes": 18190
     },
     "KEYS.md": {
-      "sha256": "2f934074e7f0f4a5f6b72ba910b8011c4cf9f6ac065a6031e623e108c6285eb9",
-      "bytes": 3461
+      "sha256": "ccda732c805d141766ca10e705e77874eb9cf6d41c079dd640b8077263081c01",
+      "bytes": 5260
     },
     "ONBOARDING-AUDIT.md": {
       "sha256": "e9f6104668c1951f4be69c83a743a9800fe66a3b9a0c3ee9e85a65763df1ec21",
       "bytes": 3779
     },
     "README.md": {
-      "sha256": "5ab7ad232f90fc4aa5c80a550427548ae11484e7a5db238c035a4ca46f5ca27f",
-      "bytes": 16227
+      "sha256": "cefc3f39b52ec732cd1ffe47e8275dc13f418f208f759be97f0882d113172a3e",
+      "bytes": 26125
     },
     "SCHEMA.md": {
-      "sha256": "c72f13e4150344709754eba8b745da7a711ba4d11c90edb3e5c12276bcfdf20e",
-      "bytes": 3643
+      "sha256": "92e7536db92e9df646441e36bcd46573b08de4ddc0974ea9f386bdb3dbe78888",
+      "bytes": 5933
     },
     "VERSION": {
-      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
       "bytes": 6
     },
     "screenshots/README.md": {
@@ -64,6 +64,42 @@
       "sha256": "87493e5be0ba13bc3230136eb84b8f7e1ee32a8fb4e4d610ae5aa6a7a8b5f2ca",
       "bytes": 432
     },
+    "skills/frontend-design/SKILL.md": {
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "bytes": 9390
+    },
+    "skills/frontend-design/skill.yaml": {
+      "sha256": "e3e26bb7bfe85bf54c0dc784b1f7308515996ea2492283b494d6d212422f2ce4",
+      "bytes": 518
+    },
+    "skills/replicate-space/SKILL.md": {
+      "sha256": "b9f43d86d52c4505a426dd56856964d4da37cccad9e2a2367f4b453123ff1746",
+      "bytes": 15283
+    },
+    "skills/replicate-space/skill.yaml": {
+      "sha256": "ee1d4f4eca74ef6c3a0faf12d9203e8a09e7644fc8b366b6857348b738f3ba79",
+      "bytes": 282
+    },
+    "skills/seo-gaps/SKILL.md": {
+      "sha256": "3779775b6532094784842cbf83f3a5ac4425446cf726a165253648148e844a28",
+      "bytes": 19949
+    },
+    "skills/seo-gaps/scripts/seo_gap_scan.py": {
+      "sha256": "4eed8cf4250a35bedbb56d8d1cfc139aec3506d5d4001a5055a23174bcd06fd7",
+      "bytes": 111275
+    },
+    "skills/seo-gaps/skill.yaml": {
+      "sha256": "fccce8a8292ad1b9428dc7dec3c39dbfdf0c875bb88d37d82b4b97b1fe1f17d9",
+      "bytes": 476
+    },
+    "skills/website-sniper-engine/SKILL.md": {
+      "sha256": "3f1b669caadadf58bfc56af0f05affe4fdbcca7074b034e6d59f943e980da0b1",
+      "bytes": 4593
+    },
+    "skills/website-sniper-engine/skill.yaml": {
+      "sha256": "da0cdaa176a05bd683c44779499c5edc325e6a280fe612c917451ab775a4c313",
+      "bytes": 643
+    },
     "source/AGENTS.md": {
       "sha256": "91dcc9f60559d38057b72738fa0e666e8a43f96b522bc50c21065813b32fd194",
       "bytes": 1068
@@ -71,18 +107,6 @@
     "source/bunfig.toml": {
       "sha256": "77c99038fe2cbbdb274e3b324fc20cd0a02a3d3c1db2674d8703e0d2c8b7145e",
       "bytes": 497
-    },
-    "source/package.json": {
-      "sha256": "d9c5fcd1baa2b238424b5e51333dadeea1ebdf055c9f2cda12e41240e534da17",
-      "bytes": 929
-    },
-    "source/space.json": {
-      "sha256": "d5169f81511ba91ec9a5ff12033b51818e941e3fc0898045362b45da137f0aee",
-      "bytes": 660
-    },
-    "source/tsconfig.base.json": {
-      "sha256": "1000b5fb48cee172a53a1ad37c821330b3f48b227f4fc580070b393e1d80ba1f",
-      "bytes": 635
     },
     "source/client/build.mjs": {
       "sha256": "e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc",
@@ -92,13 +116,9 @@
       "sha256": "8d6a4e29140e70c8132db1cd9164176468cb085e7744464a10666dbfbf655b06",
       "bytes": 610
     },
-    "source/client/tsconfig.json": {
-      "sha256": "d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971",
-      "bytes": 430
-    },
     "source/client/src/App.tsx": {
-      "sha256": "e974e280aa310331a796d3230936e693853cd62b087aac84bec1ba03b4a24e6d",
-      "bytes": 27979
+      "sha256": "fb9701e52a73e149ca29805966f249af4092c8bf763cf8a963125d03b4af6d1d",
+      "bytes": 52654
     },
     "source/client/src/api.ts": {
       "sha256": "b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69",
@@ -113,8 +133,12 @@
       "bytes": 1151
     },
     "source/client/src/theme.css": {
-      "sha256": "1bdd377be247d46d946f62ea8c8a6c9b0cd2af3cec3fe6500699024aea026d6a",
-      "bytes": 3246
+      "sha256": "33b182ffe084fe7e57eafb35cc4b38de21e0d2bf741d68fbd53bcdc496b1c5a3",
+      "bytes": 3325
+    },
+    "source/client/tsconfig.json": {
+      "sha256": "d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971",
+      "bytes": 430
     },
     "source/drizzle/0001_initial.sql": {
       "sha256": "f80c5bf6f7a9bf54eda650a2ac2fcc4390051e8c56a52d5be51e5cbf641b7ba9",
@@ -128,25 +152,45 @@
       "sha256": "6a78ce7fc6a0b870f40cc3f746028f86897343a723d6319d20199ad20578505c",
       "bytes": 153
     },
+    "source/drizzle/0004_add_seo_baseline_and_seo_gate.sql": {
+      "sha256": "ad54be0df9f9525079764b5b8fb95d3498de5ec2dcb2923d185557372a2c5acd",
+      "bytes": 149
+    },
+    "source/drizzle/0005_add_no_website_social_lane.sql": {
+      "sha256": "ef48f34362ad20a018eb64f796f3828049f88e5742d5a2ed8b1b48b0d6ef9d4c",
+      "bytes": 587
+    },
+    "source/package.json": {
+      "sha256": "d9c5fcd1baa2b238424b5e51333dadeea1ebdf055c9f2cda12e41240e534da17",
+      "bytes": 929
+    },
+    "source/server/src/actions.ts": {
+      "sha256": "3bd06abe883eecba4cc30d10766dc6b145585b909ece5ae7b70647e8e0dbae89",
+      "bytes": 68154
+    },
+    "source/server/src/schema.ts": {
+      "sha256": "ac42deb84414783d766f97f08e54f444a73cef4c939f78fd264ab9a8afc225db",
+      "bytes": 2202
+    },
     "source/server/tsconfig.json": {
       "sha256": "5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5",
       "bytes": 343
     },
-    "source/server/src/actions.ts": {
-      "sha256": "f3e45499fa3066e0e326dcf105dff719bfcdcd8cefe67d353e3aabeb29dcf081",
-      "bytes": 33593
+    "source/space.json": {
+      "sha256": "1005adf50ffe6229a70df0981c08889064584ed92681f51a4108868dc201632d",
+      "bytes": 992
     },
-    "source/server/src/schema.ts": {
-      "sha256": "15ccded3e3c9878523b07aa10dc5049eb50cf940e96d642e104c990c1aca0645",
-      "bytes": 1802
+    "source/tsconfig.base.json": {
+      "sha256": "1000b5fb48cee172a53a1ad37c821330b3f48b227f4fc580070b393e1d80ba1f",
+      "bytes": 635
     },
     "source/vendor/space-sdk.tgz": {
       "sha256": "bf2c6a260ffd76c433414b16967e72268453346526cca794f6efbd1065133bfc",
       "bytes": 2459556
     },
     "templates/per-rebuild-BUILD-PROMPT.template.md": {
-      "sha256": "5cc35610d5616d7f5545e0696f513daf8d2921ef4e577f95859965bf30ece5e4",
-      "bytes": 4874
+      "sha256": "0d2c638b90787f169ec93c45ed1c8f3e5341cecde9acdc3da2890a6b7621f703",
+      "bytes": 6763
     }
   }
 }

@@ -1,0 +1,5 @@
+name: website_sniper_engine
+title: Website Sniper Build Engine — SEO/AEO/LLM plumbing standard (bundled inside the Rebuild kit)
+description: The Website Sniper build-engine specification bundled inside the Award-Level Website Rebuild kit — LocalBusiness subtype + FAQPage schema, sitemap.xml, llms.txt, llms-full.txt, robots.txt allowing AI crawlers, AEO question headings + visible FAQ, lean fast build, and the deterministic Sniper self-audit with zero core failures. No separate Website Sniper purchase, Space, or kit is needed — this folder IS the engine spec the Rebuild executor builds to.
+category: Build
+include_in_prompt: false

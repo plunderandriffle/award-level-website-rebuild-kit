@@ -48,11 +48,11 @@ Per-piece mapping (one row per Muse-only piece of the original):
 | Muse piece | What you build/use instead | Verification outside Muse |
 |---|---|---|
 | Space creation + hosting | The equivalent service on this instance (above): HTTP service + SQLite store from `SCHEMA.md`, UI from `source/client/` | HTTP 200 on its URL + primary flow run end to end (Step 8 of BUILD-PROMPT) |
-| Space actions surface | Service endpoints / CLI commands you expose, one per action in `ACTIONS.md` (`submitRebuild`, `getStudio`, `getRebuild`, `approveBrief`, `rejectBrief`, `removeRebuild`, `claimNextJob`, `recordBriefResult`, `recordRebuildResult`, `recordJobFailure`, `drainQueue`) | Run the primary action, read the result row back over HTTP / from the store |
+| Space actions surface | Service endpoints / CLI commands you expose, one per action in `ACTIONS.md` (`submitRebuild`, `submitSocialBuild`, `getStudio`, `getRebuild`, `approveBrief`, `rejectBrief`, `removeRebuild`, `claimNextJob`, `recordBriefResult`, `recordRebuildResult`, `recordJobFailure`, `drainQueue`) | Run the primary action, read the result row back over HTTP / from the store |
 | Hosted gateway actions | Bridge MCP tools if this instance is wired with the owner's per-member bridge token; otherwise the scoped/local lane (the member's own agent does the work, step by step) | Bridge read-back (`list_my_offers` shows the member's record), or the lane stated plainly |
 | Super Muse shell | This chat + the service's own pages | State shown to the owner + read back over HTTP |
-| Server-enforced approval gates | Enforce the same refusals in your service code: rebuild job refused on an unapproved brief; brief write-back refused unless provenance names the real Design Engine contract; rebuild write-back refused unless all six finish-gate checks pass | Exercise each refusal path once and record the refusal (BUILD-PROMPT Step 4) |
-| Instant dispatch + backstop drain | On-demand: your service dispatches the executor (you) when a submit/approve lands. Backstop: a scheduled job on this instance (cron / systemd timer / the platform's scheduler) that calls `drainQueue` — daily 12:07 PM owner-local time per the live record (see README § Unverified for the 30m-vs-daily drift; confirm and record the choice) | Submit → executor starts without waiting for the schedule; backstop job listed as registered + enabled |
+| Server-enforced approval + SEO gates | Enforce the same refusals in your service code: rebuild job refused on an unapproved brief; brief write-back refused unless provenance names the real Design Engine contract, and (website lane) refused on a null / non-seo-gaps baseline; social submit refused with no social profile; rebuild write-back refused unless all six finish-gate checks pass AND the SEO gate passes (Website Sniper provenance, seo-gaps score at/above baseline — or at/above the absolute 80 bar for a no-website business — all four companion files, LocalBusiness + FAQPage schema, zero Sniper self-audit core failures, all required SEO checks pass) | Exercise each refusal path once and record the refusal (BUILD-PROMPT Step 4) |
+| Instant dispatch + backstop drain | On-demand: your service dispatches the executor (you) when a submit/approve lands. Backstop: a scheduled job on this instance (cron / systemd timer / the platform's scheduler) that calls `drainQueue` — every 30m per the live Space record (re-exported 2026-12-09; the v1.0.x daily note was stale) | Submit → executor starts without waiting for the schedule; backstop job listed as registered + enabled |
 | Delivery page (temp lane) | Your own static host / temp publish of choice (the house route is pr-temp, 7-day expiry — a house variant, not the only route). The page standard is the same: slider first, then the rebuild, then the record | Live page returns 200; slider images load; handoff section present |
 
 ## Capabilities you need (all generic)
@@ -91,13 +91,14 @@ and report which — never substitute a guess.
    you can follow it. End with the setup report; wait for the
    owner's go.
 1. **Lay down the source** (BUILD-PROMPT Step 2) — `source/` + vendored
-   SDK; resolve the backstop-interval drift and record the choice.
+   SDK; `space.json` carries the one backstop interval (30m, live).
    Verification: dependency install completes; `space.json` carries one
    interval.
-2. **Data model** (Step 3) — apply the three migrations; verify both
+2. **Data model** (Step 3) — apply the five migrations; verify both
    tables exist and accept a test insert + delete.
-3. **Actions as service endpoints** (Step 4) — port the 11 actions to
-   your runtime with the same refusal gates; verify the typecheck /
+3. **Actions as service endpoints** (Step 4) — port the 12 actions to
+   your runtime with the same refusal gates (approval, Design Engine
+   provenance, SEO baseline/gate, social-submit); verify the typecheck /
    lint equivalent is clean and each refusal path refuses once.
 4. **Client** (Step 5) — serve `source/client/`; verify the bundle
    builds and the home view renders over HTTP.
@@ -110,10 +111,16 @@ and report which — never substitute a guess.
    verbatim. Verification: file reads + a diff of theme tokens vs kit.
 7. **First win** (Step 8) — run the primary flow end to end on the
    owner's own site: submit → brief (capture + BEFORE screenshot +
-   3 live-verified Awwwards winners + cited brief + two-pass critique)
-   → owner approves → rebuild + six-check finish gate → delivery page
+   seo-gaps baseline + 3 live-verified Awwwards winners + cited brief +
+   two-pass critique) → owner approves → rebuild with the bundled
+   Website Sniper engine (**no separate Website Sniper product, Space,
+   or kit is needed on this path either** — the engine spec is
+   `skills/website-sniper-engine/`, its keys are the Exa + Cloudflare
+   rows in KEYS.md) + six-check finish gate + SEO gate → delivery page
    (slider + rebuild + record) + per-rebuild agent handoff. Read the
-   result back over HTTP and show the owner.
+   result back over HTTP and show the owner. A no-website owner runs
+   the same flow via the social lane (capture from IG/FB, no baseline,
+   absolute 80 bar, no slider).
 8. **Per-rebuild handoff** — every delivery ships a completed
    `BUILD-PROMPT.md` generated from that rebuild's record only
    (`templates/per-rebuild-BUILD-PROMPT.template.md`), a "Take it to

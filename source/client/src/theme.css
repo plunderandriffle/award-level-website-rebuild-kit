@@ -47,6 +47,7 @@
   --dim: var(--color-muted);
   --border: var(--color-border);
   --accent: var(--color-green);
+  --on-accent: var(--color-btn-ink);
   --accent-deep: var(--color-green-deep);
   --accent-text: var(--color-btn-ink);
   --accent-pale: var(--color-accent-pale);
@@ -73,6 +74,7 @@
     --dim: var(--color-steel-on-dark);
     --border: var(--color-border-dark);
     --accent: var(--color-accent-pale);
+    --on-accent: var(--color-green-deep);
     --accent-text: var(--color-green-deep);
     --notice: var(--color-border-dark);
     --danger: var(--color-danger-on-dark);

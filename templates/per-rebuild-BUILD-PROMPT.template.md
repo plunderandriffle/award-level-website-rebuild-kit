@@ -5,6 +5,9 @@
 ## Handoff identity
 
 - Member site: {{SITE_URL}}
+- Lane: {{SOURCE_TYPE}} (`website` = rebuild of an existing site; `social` = first website for a business with no site — member site above is then the primary social profile)
+- Social sources (social lane only; delete for website lane): {{INSTAGRAM_URL}} · {{FACEBOOK_URL}} · {{GOOGLE_URL}}
+- Business (social lane only): {{BUSINESS_NAME}} — {{LOCATION}}
 - Niche: {{NICHE}}
 - Space record: Award-Level Website Rebuild request #{{REQUEST_ID}}
 - Record status: {{STATUS}}
@@ -92,6 +95,20 @@ On the member's production stack, produce the equivalent page/template, styles, 
 
 {{FINISH_GATE_CHECKS_WITH_ID_STATUS_AND_DETAIL}}
 
+## SEO gate record from the delivered rebuild (Website Sniper build engine)
+
+- Build engine: {{SEO_GATE_BUILD_ENGINE}} (Website Sniper — bundled inside the Rebuild kit; no separate Sniper product is involved)
+- Scanner: {{SEO_GATE_SCANNER}} (house seo-gaps — the same scanner SEO Audit Stage runs)
+- Original score: {{SEO_GATE_ORIGINAL_SCORE}}/100 (website lane: the original site's baseline recorded with the brief; social lane: the absolute bar, 80)
+- Rebuild score: {{SEO_GATE_REBUILD_SCORE}}/100 (grade {{SEO_GATE_REBUILD_GRADE}})
+- Category scores: {{SEO_GATE_CATEGORY_SCORES}}
+- Companion files shipped: {{SEO_GATE_COMPANION_FILES}} (`sitemap.xml`, `llms.txt`, `llms-full.txt`, `robots.txt` — reachable beside the delivered page)
+- Schema types on the delivered page: {{SEO_GATE_SCHEMA_TYPES}}
+- Sniper self-audit core failures: {{SEO_GATE_CORE_FAILURES}}
+- SEO checks: {{SEO_GATE_CHECKS_WITH_ID_STATUS_AND_DETAIL}}
+
+On the member's production stack, the adaptation must hold this gate too: re-run the seo-gaps scanner on the production result and confirm it scores at or above the original score above, with the same companion files and schema shipped.
+
 ## Verify checklist — re-run on your side
 
 Do not call the production adaptation done until you have rerun and recorded each item:
@@ -105,6 +122,7 @@ Do not call the production adaptation done until you have rerun and recorded eac
 - [ ] Confirm banned defaults are absent: no gradients, glow, stacked shadows, pink/purple, retired Ink skin, generic cream-serif treatment, or identical SaaS card grid.
 - [ ] Confirm motion follows the brief and `prefers-reduced-motion` is respected.
 - [ ] Confirm no Awwwards screenshots or assets were republished and the result is an original adaptation, not a copy of a reference site.
+- [ ] Re-run the house seo-gaps scanner on the production result: score at or above the SEO gate's original score, all four companion files (`sitemap.xml`, `llms.txt`, `llms-full.txt`, `robots.txt`) shipped and reachable, LocalBusiness-subtype + FAQPage schema present and matching the visible FAQ, and the Website Sniper self-audit clean (zero core failures).
 - [ ] Record the production verify score, notes, and honest shortfalls for the member before asking the member to approve deployment.
 
 ## Known evidence gaps and shortfalls

@@ -1,1 +1,27 @@
-{"description":"A Space that rebuilds a small business website to award-winning standard: submit a URL, approve a cited design brief, receive a finished verified redesign.","entry":"client/dist/index.html","managedCronJobs":[{"enabled":true,"execution":{"action":"drainQueue","args":{},"kind":"space_action","slug":"award-level-website-rebuild"},"id":"award-rebuild-drain","mode":"task","owner":"space:award-level-website-rebuild","schedule":{"every":"30m","kind":"interval"},"title":"Award-Level Website Rebuild — 30m executor backstop"}],"name":"Award-Level Website Rebuild","platformVersion":31,"runtime":"typescript","slug":"award-level-website-rebuild"}
+{
+  "description": "A Space that rebuilds a small business website to award-winning standard — or builds a first website for businesses with no site yet (e.g. a food truck on Instagram & Facebook only): submit a URL or your social profiles, approve a cited design brief, receive a finished verified site held to a blocking SEO gate.",
+  "entry": "client/dist/index.html",
+  "managedCronJobs": [
+    {
+      "enabled": true,
+      "execution": {
+        "action": "drainQueue",
+        "args": {},
+        "kind": "space_action",
+        "slug": "award-level-website-rebuild"
+      },
+      "id": "award-rebuild-drain",
+      "mode": "task",
+      "owner": "space:award-level-website-rebuild",
+      "schedule": {
+        "every": "30m",
+        "kind": "interval"
+      },
+      "title": "Award-Level Website Rebuild — 30m executor backstop"
+    }
+  ],
+  "name": "Award-Level Website Rebuild",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "award-level-website-rebuild"
+}

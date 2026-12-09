@@ -1,6 +1,6 @@
 # ACTIONS — Award-Level Website Rebuild
 
-The Space's 11 actions, as implemented in `source/server/src/actions.ts`.
+The Space's 12 actions, as implemented in `source/server/src/actions.ts`.
 Member lane first, then executor lane. Shapes are the Zod definitions
 restated; the source file is authoritative where they differ.
 
@@ -8,24 +8,45 @@ restated; the source file is authoritative where they differ.
 
 ### `getStudio` — studio overview
 - Request: `{}`.
-- Response: `{ stats: { total, awaitingApproval, inProgress, delivered }, requests: [summary] }` — newest first.
-- Summary: `{ id, siteUrl, niche, status, verifyScore | null, deliveryUrl | null, created_at, updated_at }`.
+- Response: `{ stats: { total, awaitingApproval, inProgress, delivered, newSites }, requests: [summary] }` — newest first. `newSites` counts social-lane (`sourceType: "social"`) requests.
+- Summary: `{ id, siteUrl, niche, status, sourceType, businessName | null, instagramUrl | null, facebookUrl | null, googleUrl | null, location | null, verifyScore | null, originalSeoScore | null, rebuildSeoScore | null, deliveryUrl | null, created_at, updated_at }`.
 - Stats: `awaitingApproval` counts `brief-ready`; `inProgress` counts
   `brief-pending` / `approved` / `rebuilding`; `delivered` counts `ready`.
 
-### `submitRebuild` — submit a site for rebuild
+### `submitRebuild` — submit a site for rebuild (website lane)
 - Request: `{ siteUrl (string, 3–2000 chars), niche (string, 2–200 chars) }`.
 - Response: `{ id, dispatched }`.
 - Behavior: normalizes the URL (scheme added if missing; must contain a
-  dot), inserts the request as `brief-pending`, queues a `brief` job,
-  dispatches the brief executor immediately; `dispatched` reports whether
-  the dispatch landed. An invalid URL throws with the real reason.
+  dot), inserts the request as `brief-pending` with `sourceType: "website"`,
+  queues a `brief` job, dispatches the brief executor immediately;
+  `dispatched` reports whether the dispatch landed. An invalid URL throws
+  with the real reason.
+
+### `submitSocialBuild` — submit a business with NO website (social lane)
+- Request: `{ businessName (string, 2–200 chars), niche (string, 2–200 chars), instagramUrl (string, max 2000, default ""), facebookUrl (string, max 2000, default ""), googleUrl (string, max 2000, default ""), location (string, max 300, default ""), businessNotes (string, max 2000, default "") }`.
+- Response: `{ id, dispatched }`.
+- Behavior: for a business with no website — e.g. a food truck on
+  Instagram + Facebook only. Instagram/Facebook accept a full link or an
+  @handle / page name and are normalized to canonical URLs; the Google
+  Business / Maps link is optional. **At least one of Instagram or
+  Facebook is required** — a submission with neither is refused ("Add at
+  least one social profile"). Inserts the request as `brief-pending` with
+  `sourceType: "social"` and `siteUrl` set to the primary social profile,
+  queues a `brief` job, dispatches the brief executor immediately.
+  Capture and brief come from the social profiles (plus Google Business
+  if supplied) only — never invented. There is **no SEO baseline** for
+  this lane; delivery is held to an absolute 80/100 seo-gaps bar instead
+  (see `recordRebuildResult`).
 
 ### `getRebuild` — one request in full
 - Request: `{ id }`.
 - Response: `{ request: detail | null }`.
-- Detail: summary fields + `capture | null`, `references[]`,
-  `briefText | null`, `designEngine | null`, `finishGate | null`,
+- Detail: summary fields (now including `sourceType`, `businessName`,
+  `instagramUrl`, `facebookUrl`, `googleUrl`, `location`,
+  `originalSeoScore`, `rebuildSeoScore`) + `capture | null`,
+  `references[]`, `briefText | null`, `designEngine | null`,
+  `finishGate | null`, `originalSeo | null` (the SEO baseline object),
+  `seoGate | null` (the delivery SEO gate record), `businessNotes | null`,
   `approved_at | null`, `approvalNote | null`, `rejected_at | null`,
   `rejectionReason | null`, `deliveryUrl | null`, `verifyScore | null`,
   `verifyNotes | null`, `failureReason | null`, timestamps.
@@ -62,20 +83,53 @@ restated; the source file is authoritative where they differ.
   request to `rebuilding`.
 
 ### `recordBriefResult` — brief write-back
-- Request: `{ rebuildId, jobId, capture: { summary (max 3000), sections: [{ name, heading, notes }] (max 40), palette: ["#hex"] (max 20), stackNotes (max 3000) }, references: exactly 3 × { title, url, sourceUrl, palette, stack, awards, notes }, briefText (20–30,000 chars), designEngine: { contractPath, contractVersion, tradeSheet, palette: [{ token, hex, role }] (1–24), displayType, bodyType, heroPattern, critiqueNotes (1–4000 chars) } }`.
+- Request: `{ rebuildId, jobId, capture: { summary (max 3000), sections: [{ name, heading, notes }] (max 40), palette: ["#hex"] (max 20), stackNotes (max 3000) }, references: exactly 3 × { title, url, sourceUrl, palette, stack, awards, notes }, briefText (20–30,000 chars), designEngine: { contractPath, contractVersion, tradeSheet, palette: [{ token, hex, role }] (1–24), displayType, bodyType, heroPattern, critiqueNotes (1–4000 chars) }, originalSeo: { scanner, scannedUrl, score (0–100), grade, categoryScores: { technical, content, aiReadiness, local, performance }, checksSummary: { passed, warned, failed, measured }, limited, topGaps: […] (max 10) } | null (optional) }`.
 - Response: `{ ok: true }`.
 - Behavior: **refuses provenance that does not name the real Design
   Engine contract** (`contractPath` must contain `design-engine` and end
   in `DESIGN.md`). Stores capture / references / brief / provenance,
   sets status `brief-ready`, clears `failureReason`, marks the job done.
+  **SEO baseline (v1.1.0):** for a website-lane request, `originalSeo` is
+  the original site's baseline from the house **seo-gaps** scanner (the
+  same scanner SEO Audit Stage runs — `scanner` must name `seo-gaps` or
+  the write-back is refused, and a null baseline on a website-lane
+  request is refused). For a social-lane request `originalSeo` is null —
+  there is no site to scan — and the brief states the absolute 80/100
+  bar instead.
 
 ### `recordRebuildResult` — rebuild write-back
-- Request: `{ rebuildId, jobId, deliveryUrl, verifyScore (0–100 int), verifyNotes (1–5000 chars), finishGate: { contractPath, contractVersion, tradeSheet, kitComponents: […] (max 40), checks: [{ id, label, status: "pass" | "fail", detail }] } }`.
+- Request: `{ rebuildId, jobId, deliveryUrl, verifyScore (0–100 int), verifyNotes (1–5000 chars), finishGate: { contractPath, contractVersion, tradeSheet, kitComponents: […] (max 40), checks: [{ id, label, status: "pass" | "fail", detail }] }, seoGate: { buildEngine, scanner, originalScore (0–100), rebuildScore (0–100), rebuildGrade, categoryScores: { technical, content, aiReadiness, local, performance }, companionFiles: { sitemapXml, llmsTxt, llmsFullTxt, robotsTxt } (booleans), schemaTypes: […] (max 30), coreFailures: […] (max 30), checks: [{ id, label, status: "pass" | "fail", detail }] (1–30) } }`.
 - Response: `{ ok: true }`.
 - Behavior: **refuses unapproved briefs** (no `approvedAt`, or status
   outside `approved` / `rebuilding`) and **refuses any delivery whose
   finish gate is missing a required check or carries a failed check**.
-  The six required checks (id — label):
+  **SEO gate (v1.1.0) — refuses any delivery that fails it:**
+  - `buildEngine` must name **Website Sniper** (the bundled build
+    engine — `skills/website-sniper-engine/`) and `scanner` must name
+    the house **seo-gaps** scanner; substitute provenance is refused.
+  - Website lane: `rebuildScore` must be **at or above the baseline**
+    recorded with the brief (and the reported `originalScore` must match
+    that baseline). Social lane: `rebuildScore` must be at or above the
+    **absolute bar 80**, and `originalScore` must report that bar (80),
+    not an invented baseline.
+  - All four companion files must be present: `sitemap.xml`, `llms.txt`,
+    `llms-full.txt`, `robots.txt`.
+  - `schemaTypes` must include a LocalBusiness-family type (the specific
+    trade subtype — bare `Organization` never satisfies it) and
+    `FAQPage`.
+  - `coreFailures` (Website Sniper self-audit) must be empty.
+  - Every required SEO check below must be present with status `pass`,
+    and no other SEO check may carry `fail`. The eight required SEO
+    checks (id — label):
+    1. `seo-score-not-regressed` — seo-gaps score of the delivered rebuild is at or above the original site's baseline score
+    2. `sitemap-present` — sitemap.xml shipped with the rebuild and lists the delivered page URL
+    3. `schema-localbusiness` — LocalBusiness schema present with the specific trade subtype (bare Organization is not enough)
+    4. `schema-faqpage` — FAQPage schema present and matching the visible FAQ word-for-word
+    5. `llms-txt-present` — llms.txt shipped (business name, services, contact, FAQs)
+    6. `llms-full-txt-present` — llms-full.txt shipped (full site text in markdown)
+    7. `robots-ai-allowed` — robots.txt shipped and explicitly allows the AI crawlers (GPTBot, ClaudeBot, PerplexityBot, …)
+    8. `sniper-self-audit-clean` — Website Sniper self-audit run over the built HTML + companion files — zero core failures
+  The six required finish-gate checks (id — label):
   1. `five-width-render` — Rendered screenshots inspected at 360 / 768 /
      1024 / 1440 / 1920 — no overflow, drift, clipped text, or broken images
   2. `wcag-aa-contrast` — WCAG AA contrast on every text element

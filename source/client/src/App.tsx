@@ -247,6 +247,138 @@ function SeoGateRecord({ gate, isSocial }: { gate: SeoGateInfo; isSocial?: boole
   );
 }
 
+type LeverBaselineInfo = NonNullable<Detail["originalLevers"]>;
+type LeverGateInfo = NonNullable<Detail["leverGate"]>;
+type LeverSet = LeverBaselineInfo["levers"];
+type LeverKey = keyof LeverSet;
+
+const LEVERS: { key: LeverKey; label: string }[] = [
+  { key: "try", label: "TRY — win them in 30 seconds" },
+  { key: "choose", label: "CHOOSE — automatic first click" },
+  { key: "want", label: "WANT — dopamine & stair-stepping" },
+  { key: "return", label: "RETURN — bring them back" },
+  { key: "stay", label: "STAY — leaving feels like a loss" },
+  { key: "show", label: "SHOW — users as free marketing" },
+];
+
+function LeverBar({ label, score }: { label: string; score: number }) {
+  return (
+    <div className="flex items-center gap-3 text-sm">
+      <span className="w-36 shrink-0 font-medium">{label}</span>
+      <span className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--border)]" aria-hidden>
+        <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${Math.max(0, Math.min(100, score * 10))}%` }} />
+      </span>
+      <span className="w-10 shrink-0 text-right font-semibold">{score} / 10</span>
+    </div>
+  );
+}
+
+function LeverBaselineBlock({ audit }: { audit: LeverBaselineInfo }) {
+  return (
+    <div className="mt-4 rounded-[12px] bg-[var(--surface-alt)] px-4 py-3.5">
+      <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Your current site's 6-Lever baseline — the conversion bar your rebuild must clear</h3>
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="font-display text-3xl font-bold">{audit.total} / 60</span>
+        <span className="text-sm font-semibold">6-Lever Obsession Audit</span>
+      </div>
+      <p className="mt-1.5 text-sm"><span className="font-semibold">The ONE action this page wants a cold stranger to take:</span> {audit.oneAction}</p>
+      <div className="mt-3 space-y-3">
+        {LEVERS.map(({ key, label }) => {
+          const lever = audit.levers[key];
+          return (
+            <div key={key}>
+              <LeverBar label={label} score={lever.score} />
+              <p className="mt-1 pl-0 text-sm text-[var(--dim)] sm:pl-[9.75rem]"><span className="font-semibold text-[var(--text)]">Evidence:</span> {lever.evidence}</p>
+              <p className="pl-0 text-sm text-[var(--dim)] sm:pl-[9.75rem]"><span className="font-semibold text-[var(--text)]">Leak:</span> {lever.leak}</p>
+            </div>
+          );
+        })}
+      </div>
+      <p className="mt-3 text-xs text-[var(--dim)]">Audited as a cold, impatient first-time stranger with the 6-Lever Obsession Audit — every score carries its measured evidence and exact leak, never a bare number. Your redesign is not delivered unless its re-audit totals at or above this baseline AND clears TRY ≥ 6 and CHOOSE ≥ 6.</p>
+    </div>
+  );
+}
+
+function NewSiteLeverBarBlock() {
+  return (
+    <div className="mt-4 rounded-[12px] bg-[var(--surface-alt)] px-4 py-3.5">
+      <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">No website yet — no 6-Lever baseline to beat</h3>
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="font-display text-3xl font-bold">36 / 60</span>
+        <span className="text-sm font-semibold">Absolute 6-Lever bar for your first site</span>
+      </div>
+      <p className="mt-2 text-sm leading-relaxed">There's no page to audit, so there's no baseline. Instead, your brand-new site is audited at delivery with the 6-Lever Obsession Audit and must total <strong>36 or above out of 60</strong>, with <strong>TRY ≥ 6</strong> (a win before any ask) and <strong>CHOOSE ≥ 6</strong> (one obvious first click) — or it isn't delivered.</p>
+    </div>
+  );
+}
+
+function LeverGateRecord({ gate, baseline, isSocial }: { gate: LeverGateInfo; baseline: LeverBaselineInfo | null; isSocial?: boolean }) {
+  const delta = gate.total - gate.originalTotal;
+  const underSix = LEVERS.filter(({ key }) => gate.levers[key].score < 6);
+  const rankedKeys: LeverKey[] = [];
+  for (const f of gate.fixes) {
+    const match = underSix.find(({ key, label }) => f.lever.trim().toLowerCase() === key || f.lever.trim().toLowerCase() === label.split(" ")[0]?.toLowerCase());
+    if (match && !rankedKeys.includes(match.key)) rankedKeys.push(match.key);
+  }
+  for (const { key } of underSix) if (!rankedKeys.includes(key)) rankedKeys.push(key);
+  const rankedFixes = rankedKeys.map((key) => {
+    const label = LEVERS.find((l) => l.key === key)?.label ?? key;
+    const listed = gate.fixes.find((f) => f.lever.trim().toLowerCase() === key || f.lever.trim().toLowerCase() === label.split(" ")[0]?.toLowerCase());
+    return {
+      key,
+      label,
+      score: gate.levers[key].score,
+      leak: listed?.leak || gate.levers[key].leak,
+      fix: listed?.fix || gate.levers[key].fix,
+    };
+  });
+  return (
+    <div className="mt-4 rounded-[12px] bg-[var(--surface-alt)] px-4 py-3.5">
+      <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">6-Lever gate — passed before delivery (6-Lever Obsession Audit)</h3>
+      <div className="mt-2 flex flex-wrap items-center gap-4">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-wide text-[var(--dim)]">{isSocial ? "Absolute bar — no website before" : "Your original site"}</p>
+          <p className="font-display text-2xl font-bold">{gate.originalTotal} / 60</p>
+        </div>
+        <span aria-hidden className="text-xl text-[var(--dim)]">→</span>
+        <div>
+          <p className="text-xs font-medium uppercase tracking-wide text-[var(--dim)]">{isSocial ? "Your first website" : "Your redesign"}</p>
+          <p className="font-display text-2xl font-bold">{gate.total} / 60</p>
+        </div>
+        <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold ${delta >= 0 ? "bg-[var(--success)] text-white" : "bg-[var(--danger)] text-white"}`}>
+          {isSocial ? (delta >= 0 ? `+${delta} above the bar` : `${delta} vs the bar`) : (delta >= 0 ? `+${delta} vs your original` : `${delta} vs your original`)}
+        </span>
+      </div>
+      <div className="mt-3 space-y-3">
+        {LEVERS.map(({ key, label }) => {
+          const lever = gate.levers[key];
+          const original = baseline?.levers[key];
+          return (
+            <div key={key}>
+              {original && <LeverBar label={`${label} — original`} score={original.score} />}
+              <LeverBar label={original ? `${label} — redesign` : label} score={lever.score} />
+              <p className="mt-1 pl-0 text-sm text-[var(--dim)] sm:pl-[9.75rem]"><span className="font-semibold text-[var(--text)]">Evidence:</span> {lever.evidence}</p>
+              <p className="pl-0 text-sm text-[var(--dim)] sm:pl-[9.75rem]"><span className="font-semibold text-[var(--text)]">Leak:</span> {lever.leak}</p>
+              {lever.score < 6 && lever.fix && <p className="pl-0 text-sm text-[var(--dim)] sm:pl-[9.75rem]"><span className="font-semibold text-[var(--text)]">Fix applied:</span> {lever.fix}</p>}
+            </div>
+          );
+        })}
+      </div>
+      {rankedFixes.length > 0 && (
+        <>
+          <h4 className="mt-3 text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Ranked fixes recorded for the levers under 6</h4>
+          <ol className="mt-1.5 list-decimal space-y-1 pl-5 text-sm">
+            {rankedFixes.map((f) => (
+              <li key={f.key}><span className="font-semibold">{f.label.split(" ")[0]} {f.score}/10</span> — {f.leak}{f.fix ? <> → {f.fix}</> : null}</li>
+            ))}
+          </ol>
+        </>
+      )}
+      <p className="mt-2 text-xs text-[var(--dim)]">Re-audited as a cold, impatient first-time stranger with the identical 6-Lever Obsession Audit used for the baseline. {isSocial ? "A total below the 36/60 absolute bar, or TRY or CHOOSE under 6, blocks delivery." : "A total below your original, or TRY or CHOOSE under 6, blocks delivery."}</p>
+    </div>
+  );
+}
+
 function fmtDate(iso: string | null): string {
   if (!iso) return "";
   try { return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); } catch { return ""; }
@@ -354,9 +486,9 @@ export function App() {
               <p className="mt-2 text-base text-[var(--dim)]">
                 Have a website? Submit it and your niche — you get it captured and band-mapped beside 3 shortlisted
                 Awwwards references, with a cited brief to approve before any rebuild starts, and your redesign held
-                to your current SEO score. <strong className="text-[var(--text)]">No website yet?</strong> Like a food truck
+                to your current SEO score and your current 6-Lever total (with TRY and CHOOSE at 6 or above). <strong className="text-[var(--text)]">No website yet?</strong> Like a food truck
                 living on Instagram &amp; Facebook — give us those profiles instead. We build your brief from what's
-                actually posted there, and your first site is held to an absolute 80/100 SEO bar.
+                actually posted there, and your first site is held to an absolute 80/100 SEO bar and a 36/60 6-Lever bar.
               </p>
             </header>
 
@@ -469,6 +601,7 @@ export function App() {
                 <p><strong className="text-[var(--text)]">No website? No problem.</strong> If you only have Instagram &amp; Facebook — like a food truck — switch to “No website yet” above. Your capture comes from those profiles (plus Google Business if you have it), only what's actually posted. No menu, prices, hours, or location is invented.</p>
                 <p><strong className="text-[var(--text)]">Design Engine, wired in.</strong> Briefs record the contract, trade sheet, and token palette they were built from, and no site is delivered until its finish gate (five-width render check, WCAG AA contrast, axe-core) passes in full. The record sits next to the verify score.</p>
                 <p><strong className="text-[var(--text)]">Sniper builds it, SEO gates it.</strong> Every site is built with Website Sniper — LocalBusiness + FAQPage structured data, sitemap.xml, llms.txt, llms-full.txt, and a robots.txt that welcomes AI crawlers. Before delivery it's re-scanned with the same seo-gaps scanner SEO Audit Stage runs: rebuilds must score at or above your current site; first sites (no website yet) must clear the absolute 80/100 bar. Missing files or schema also block delivery.</p>
+                <p><strong className="text-[var(--text)]">The 6-Lever gate.</strong> Your current site is also scored as a cold stranger sees it — TRY, CHOOSE, WANT, RETURN, STAY, SHOW, each 1–10 with the exact leak written beside it. Before delivery the new site is re-audited the same way: its total must not fall below your current site's (first sites must clear 36/60), and TRY and CHOOSE — the money levers — must each reach 6, or delivery is refused with a ranked fix list.</p>
               </div>
             </section>
 
@@ -517,6 +650,18 @@ export function App() {
                     )}
                     {isSocial && r.rebuildSeoScore == null && r.status !== "ready" && (
                       <p className="mt-1 text-sm text-[var(--dim)]">SEO: no baseline — first site must clear 80 / 100</p>
+                    )}
+                    {r.originalLeverTotal != null && (
+                      <p className="mt-1 text-sm text-[var(--dim)]">
+                        6-Lever: your original scored {r.originalLeverTotal} / 60
+                        {r.rebuildLeverTotal != null && <> · redesign scored {r.rebuildLeverTotal} / 60</>}
+                      </p>
+                    )}
+                    {isSocial && r.rebuildLeverTotal != null && (
+                      <p className="mt-1 text-sm text-[var(--dim)]">6-Lever: first site scored {r.rebuildLeverTotal} / 60 · bar was 36 / 60</p>
+                    )}
+                    {isSocial && r.rebuildLeverTotal == null && r.status !== "ready" && (
+                      <p className="mt-1 text-sm text-[var(--dim)]">6-Lever: no baseline — first site must clear 36 / 60 with TRY &amp; CHOOSE ≥ 6</p>
                     )}
                   </button>
                   );
@@ -597,6 +742,11 @@ export function App() {
                       : selected.sourceType === "social"
                         ? <NewSiteSeoBarBlock />
                         : <p className="mt-4 rounded-[12px] bg-[var(--surface-alt)] px-4 py-3 text-sm text-[var(--dim)]">This brief predates the SEO gate wiring — no seo-gaps baseline was recorded for your original site, so there is no measured bar on file for it.</p>}
+                    {selected.originalLevers
+                      ? <LeverBaselineBlock audit={selected.originalLevers} />
+                      : selected.sourceType === "social"
+                        ? <NewSiteLeverBarBlock />
+                        : <p className="mt-4 rounded-[12px] bg-[var(--surface-alt)] px-4 py-3 text-sm text-[var(--dim)]">This brief predates the 6-Lever wiring — no 6-Lever record was recorded for your original site, so there is no measured conversion bar on file for it.</p>}
                   </section>
                 )}
 
@@ -637,8 +787,8 @@ export function App() {
                   <section className="mb-4 rounded-[16px] border-2 border-[var(--accent)] bg-[var(--surface)] p-5" aria-label="Approve the brief">
                     <h2 className="font-display text-2xl font-semibold">Approve this brief?</h2>
                     <p className="mt-1 text-sm text-[var(--dim)]">{selected.sourceType === "social"
-                      ? "Approving starts the build — your first website, built to this brief with Website Sniper, delivered only when it passes both the Design Engine finish gate and the SEO gate (at or above the absolute 80/100 bar, companion files and schema in place). Rejecting it builds nothing."
-                      : "Approving starts the rebuild — an original redesign built to this brief with Website Sniper, delivered only when it passes both the Design Engine finish gate and the SEO gate (at or above your current site's score, companion files and schema in place). Rejecting it builds nothing."}</p>
+                      ? "Approving starts the build — your first website, built to this brief with Website Sniper, delivered only when it passes all three gates: the Design Engine finish gate, the SEO gate (at or above the absolute 80/100 bar, companion files and schema in place), and the 6-Lever gate (total at or above 36/60, TRY and CHOOSE each at or above 6). Rejecting it builds nothing."
+                      : "Approving starts the rebuild — an original redesign built to this brief with Website Sniper, delivered only when it passes all three gates: the Design Engine finish gate, the SEO gate (at or above your current site's score, companion files and schema in place), and the 6-Lever gate (total at or above your current site's, TRY and CHOOSE each at or above 6). Rejecting it builds nothing."}</p>
                     <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                       <button type="button" disabled={approve.isPending} onClick={() => approve.mutate(selected.id)} aria-label={selected.sourceType === "social" ? "Approve brief and start my first website build" : "Approve brief and start rebuild"}
                         className="flex-1 rounded-[12px] bg-[var(--accent)] px-5 py-3 text-base font-bold text-[var(--on-accent)] disabled:opacity-60">
@@ -687,6 +837,9 @@ export function App() {
                       : <p className="mt-4 rounded-[12px] bg-[var(--surface-alt)] px-4 py-3 text-sm text-[var(--dim)]">{selected.sourceType === "social"
                           ? "This site was delivered before the SEO gate was wired in — no seo-gaps re-scan, Sniper companion-file, or schema record exists for it, so it was never verified against the 80/100 absolute bar here. New deliveries cannot complete without passing the SEO gate."
                           : "This redesign was delivered before the SEO gate was wired in — no seo-gaps re-scan, Sniper companion-file, or schema record exists for it, so its SEO standing against the original site was never verified here. New deliveries cannot complete without passing the SEO gate."}</p>}
+                    {selected.leverGate
+                      ? <LeverGateRecord gate={selected.leverGate} baseline={selected.originalLevers} isSocial={selected.sourceType === "social"} />
+                      : <p className="mt-4 rounded-[12px] bg-[var(--surface-alt)] px-4 py-3 text-sm text-[var(--dim)]">This site predates the 6-Lever wiring — no 6-Lever record exists for it, so its conversion standing (total vs the original or the 36/60 bar, TRY and CHOOSE at or above 6) was never verified here. New deliveries cannot complete without passing the 6-Lever gate.</p>}
                     <a href={selected.deliveryUrl} target="_blank" rel="noreferrer" aria-label={selected.sourceType === "social" ? "Open your delivered first website" : "Open your delivered redesign"}
                       className="mt-4 block rounded-[12px] bg-[var(--accent)] px-5 py-3 text-center text-base font-bold text-[var(--on-accent)]">
                       {selected.sourceType === "social" ? "Open your website" : "Open your redesign"}

@@ -14,8 +14,20 @@
 > described here are gated on the owner's approval, and keys enter only
 > through secure entry (this kit carries key names only, never values).
 
-**Version 1.1.0** · Repo: `plunderandriffle/award-level-website-rebuild-kit` ·
-**v1.1.0 (2026-12-09)** adds the two changes Dave approved for the Space
+**Version 1.2.0** · Repo: `plunderandriffle/award-level-website-rebuild-kit` ·
+**v1.2.0 (2026-12-09)** adds the third blocking delivery gate Dave
+ordered for the Space that evening: the **6-Lever Obsession Audit
+gate** — briefs record the original site's 6-Lever baseline (TRY /
+CHOOSE / WANT / RETURN / STAY / SHOW, each scored 1–10 with evidence
+and the exact leak, total /60, the ONE action named), rebuilds are
+re-audited with the identical method before delivery, and the server
+refuses any delivery whose total falls below the original's, whose
+TRY or CHOOSE is under 6, or whose failing levers carry no concrete
+fix — every refusal ends with the ranked fix list. The no-website
+lane flips to the absolute bar: total at or above 36/60 with TRY and
+CHOOSE each at or above 6. The `source/` snapshot is re-exported from
+the live Space (migrations 0001–0006, 12 actions). ·
+**v1.1.0 (2026-12-09)** added the two changes Dave approved for the Space
 that morning: (1) the **SEO gate with Website Sniper as the build
 engine** — briefs record the original site's seo-gaps baseline, rebuilds
 ship Sniper's full SEO/AEO/LLM plumbing, and the server refuses any
@@ -24,7 +36,7 @@ required schema, or fails a required SEO check; and (2) the
 **no-website (social) lane** — a business with no website (e.g. a food
 truck on Instagram + Facebook only) submits its social profiles and
 gets a first website held to an absolute 80/100 seo-gaps bar. The
-`source/` snapshot is re-exported from the live Space (platform v33,
+`source/` snapshot was re-exported from the live Space (platform v33,
 migrations 0001–0005, 12 actions). ·
 **Lane:** Lane 1 — the unchanged house Space sells on the house shelf via
 the seller's affiliate link ($19 floor). A genuine rebuild is the buyer's
@@ -43,7 +55,11 @@ Two lanes, one studio:
 **Website lane.** Submit a website URL and a niche. The Space captures
 the member's live site and band-maps it, scans the original with the
 house **seo-gaps** scanner (the same scanner SEO Audit Stage runs) to
-record an **SEO baseline**, shortlists 3 real Awwwards winners in the
+record an **SEO baseline**, audits the original with the **6-Lever
+Obsession Audit** to record a **6-Lever baseline** (the page read as a
+cold first-time stranger: the ONE action it wants, then TRY / CHOOSE /
+WANT / RETURN / STAY / SHOW each scored 1–10 with measured evidence
+and the exact leak, total /60), shortlists 3 real Awwwards winners in the
 niche with full design DNA (palette, stack, awards — each verified live,
 never from memory), and writes a cited design brief under the Design
 Engine contract.
@@ -53,18 +69,21 @@ Engine contract.
 business name, type, and its Instagram and/or Facebook profiles (link or
 @handle; at least one required), plus an optional Google Business link,
 city, and highlights. Capture and brief come from the social profiles
-only, never invented. There is no baseline — nothing exists to scan —
-so the delivery gate flips to an **absolute 80/100 seo-gaps bar**.
+only, never invented. There are no baselines — nothing exists to scan
+or audit — so the delivery gates flip to **absolute bars: 80/100
+seo-gaps and 36/60 on the 6-Lever Obsession Audit, with TRY and
+CHOOSE each at or above 6**.
 
 In both lanes: the member approves the brief — nothing rebuilds before
 that approval, and the server refuses rebuild work on an unapproved
 brief. The executor then builds the site section by section as an
 original design **with Website Sniper as the build engine** (see the
 next section), scores it against the brief (verify), runs the Design
-Engine finish gate AND the SEO gate, and delivers the finished,
+Engine finish gate, the SEO gate, AND the 6-Lever gate, and delivers the finished,
 verify-scored site as a review page: before/after slider first
 (website lane only — a first site has no "before"), then the site, then
-the record (verify score + finish-gate checklist + SEO gate record).
+the record (verify score + finish-gate checklist + SEO gate record +
+6-Lever gate record).
 Nothing is published, posted, or sent anywhere — the delivered site is
 a page the member reviews; nothing goes live on their own domain.
 
@@ -105,7 +124,13 @@ Ritter regression), refused a 91-point delivery missing `sitemap.xml` +
 FAQPage schema (naming both), refused a 74-vs-80 social-lane delivery
 and passed the same delivery at 91, and refused a social submission
 with no IG/FB profile — refused writes stored nothing. Studio stats at
-last read (2026-12-09): 4 requests / 7 jobs.
+last read (2026-12-09): 4 requests / 7 jobs. **v1.2.0 gate proof
+(2026-12-09, in the live Space):** a delivery write-back with passing
+finish + SEO gates but TRY 4 / CHOOSE 5 was refused live by the
+6-Lever gate (money-lever reason, ranked fix list attached); the same
+call with a passing 6-Lever record (38/60, TRY 7, CHOOSE 7, against a
+32/60 baseline) cleared the lever gate; in the builder's proof run a
+30/60 rebuild under a 32/60 baseline was refused and stored nothing.
 
 **Second Check: APPROVED** (independent re-check, 2026-12-07) — Design
 Engine, Brand Guardian, House Standards, and live end-to-end all pass.
@@ -127,25 +152,26 @@ see the header.)
 | `ONBOARDING-AUDIT.md` | The canonical audit, verbatim (skills need-vs-have, keys need-vs-have, setup report). |
 | `KEYS.md` | Keys checklist — names and routes only, never values. |
 | `ACTIONS.md` | The Space's 12 actions, with request/response shapes and the server-enforced gates. |
-| `SCHEMA.md` | The data model (2 tables, 5 migrations) — structure only, no rows. |
-| `EXECUTOR.md` | The executor: instant dispatch + backstop drain, brief/rebuild job procedures for both lanes (SEO baseline, Sniper build, SEO gate; social capture, absolute bar), delivery-page standard, agent handoff. |
+| `SCHEMA.md` | The data model (2 tables, 6 migrations) — structure only, no rows. |
+| `EXECUTOR.md` | The executor: instant dispatch + backstop drain, brief/rebuild job procedures for both lanes (SEO baseline + 6-Lever baseline, Sniper build, SEO gate + 6-Lever gate; social capture, absolute bars), delivery-page standard, agent handoff. |
 | `skills/design-engine/` | Core skill, loadable folder (`SKILL.md` + `skill.yaml`). |
 | `skills/frontend-design/` | Core skill, loadable folder (`SKILL.md` verbatim from the house library + `skill.yaml`). |
 | `skills/seo-gaps/` | Core skill: the house SEO scanner (`SKILL.md` + `skill.yaml` + `scripts/seo_gap_scan.py`) — the same scanner SEO Audit Stage runs. |
 | `skills/website-sniper-engine/` | Core skill: the bundled Website Sniper build-engine spec (plumbing standard + self-audit) — the engine inside this kit, not a separate product. |
 | `skills/replicate-space/` | Core skill, loadable folder (`SKILL.md` + `skill.yaml`). |
-| `source/` | The Space's working tree: React client, server actions, Drizzle migrations 0001–0005, `space.json`. SDK vendored at `source/vendor/space-sdk.tgz`. |
-| `templates/per-rebuild-BUILD-PROMPT.template.md` | The per-rebuild agent-handoff skeleton the Space ships with every delivery (placeholders filled from that rebuild's record only — now including the SEO gate record). |
+| `source/` | The Space's working tree: React client, server actions, Drizzle migrations 0001–0006, `space.json`. SDK vendored at `source/vendor/space-sdk.tgz`. |
+| `templates/per-rebuild-BUILD-PROMPT.template.md` | The per-rebuild agent-handoff skeleton the Space ships with every delivery (placeholders filled from that rebuild's record only — now including the SEO gate record and the 6-Lever gate record). |
 | `screenshots/` | Real captures of the live delivered result page (desktop, mobile, full-page) + a README naming the one honest gap. |
-| `VERSION` | `1.1.0`. Bumps are new versions, never silent edits to a shipped kit. |
+| `VERSION` | `1.2.0`. Bumps are new versions, never silent edits to a shipped kit. |
 | `MANIFEST.json` | sha256 + byte size for every content file. Recompute and compare before relying on a copy. |
 
-## The Space as audited (2026-12-09, re-audited for v1.1.0)
+## The Space as audited (2026-12-09, re-audited for v1.2.0)
 
 - **Surfaces:** one home view (stats tiles — now including a new-sites
   count — a website / "No website yet" toggle submit form, rebuild list)
   and one detail view per request (capture + band map, 3 references,
   brief + Design Engine provenance, SEO baseline / SEO gate records,
+  6-Lever baseline / 6-Lever gate records,
   approve/reject, rebuild progress, delivered site + verify score +
   finish-gate record, remove). Social-lane requests are badged
   "New site — no website yet" with the business name + social links.
@@ -156,7 +182,7 @@ see the header.)
   `recordJobFailure`, `drainQueue` (executor lane). See `ACTIONS.md`.
 - **Data model:** `rebuild_requests` (site, niche, source lane + social
   fields, status, capture, references, brief, Design Engine provenance,
-  finish gate, SEO baseline + SEO gate, approval, delivery, verify) +
+  finish gate, SEO baseline + SEO gate, 6-Lever baseline + 6-Lever gate, approval, delivery, verify) +
   `jobs` (one row per brief/rebuild job, queued → claimed →
   done/failed). See `SCHEMA.md`. No owner rows, leads, members, or
   history travel in this kit — structure only.
@@ -193,9 +219,28 @@ see the header.)
   sitemap/schema were both refused server-side, and a 74-vs-80
   social-lane delivery was refused while the same delivery at 91
   passed.)
+- **6-Lever gate (v1.2.0, wired, not prose):** briefs record the
+  original site's baseline from the **6-Lever Obsession Audit** — the
+  method first run on plunderandriffle.com (2026-12-09): the page
+  audited as a cold, impatient first-time stranger, the ONE action
+  named, then TRY / CHOOSE / WANT / RETURN / STAY / SHOW each scored
+  1–10 with measured evidence and the exact leak (a baseline whose
+  method does not name the 6-Lever Obsession Audit, whose total is not
+  the sum of its six scores, or that is null on a website-lane brief
+  is refused). Rebuilds are re-audited with the identical method on
+  the delivered page. `recordRebuildResult` refuses any delivery
+  whose 6-Lever total falls below the baseline (social lane: below
+  the absolute 36/60 bar, with `originalTotal` reporting the bar),
+  whose TRY or CHOOSE is under 6 — the money levers — or where any
+  lever under 6 carries no concrete fix; every refusal ends with the
+  ranked fix list (Score → Exact Leak → Concrete Fix). The rubric is
+  in `BUILD-PROMPT.md` Step 4; the record shapes are in `ACTIONS.md`
+  and `SCHEMA.md` (migration 0006). Proved live in the Space before
+  this kit shipped (see Live proof above).
 - **Approval gates (server-enforced, not copy):** `claimNextJob` refuses a
   rebuild job on an unapproved brief; `recordRebuildResult` refuses
-  unapproved briefs and failing gates (finish gate AND SEO gate).
+  unapproved briefs and failing gates (finish gate, SEO gate, AND
+  6-Lever gate).
   `submitSocialBuild` refuses a submission with no social profile.
   Nothing auto-posts, auto-sends, or auto-spends; no publish path exists
   in the Space at all.
@@ -244,13 +289,14 @@ promised in the plain lane.
 | Capture + band-map the member's site (`submitRebuild` → brief job, executor runbook §brief) | Yes — the member's own agent fetches the site and writes the band map from the fetched page. | Same work, driven from the hosted Space. |
 | Capture a no-website business from its IG/FB (+ GMB) (`submitSocialBuild` → brief job, social lane) | Yes — the member's own agent fetches the profiles and writes the capture from what is actually posted. | Same, stored on the Space record, badged "New site — no website yet". |
 | Scan the original site for the SEO baseline (brief job, bundled `seo-gaps` scanner) | Yes — the scanner is bundled in the kit and runs locally. | Same scanner, baseline stored on the record. |
+| Audit the original site for the 6-Lever baseline (brief job, 6-Lever Obsession Audit rubric in BUILD-PROMPT Step 4) | Yes — the member's own agent crawls the page and scores the six levers from it, evidence beside every score. | Same audit, baseline stored on the record. |
 | Shortlist 3 Awwwards winners with live-verified design DNA (brief job) | Yes — live web research, no key. | Same. |
 | Draft the cited design brief + two-pass Design Engine critique (`recordBriefResult`) | Yes — the member's own agent, from the contract + kit + trade sheet. | Same, stored on the Space record with provenance (+ baseline). |
 | Approve / reject the brief (`approveBrief` / `rejectBrief`) | Yes — the member decides; in the scoped lane the approval is the member's explicit go-ahead before the rebuild step runs. | Yes — in the Space panel; server-enforced (no rebuild without it). |
-| Build the original redesign / first site from kit tokens with the bundled Website Sniper engine (full plumbing + self-audit) + run the 6-check finish gate and the SEO gate (rebuild job) | Yes — the member's own agent builds and gates it; the engine spec + scanner are bundled, **no separate Website Sniper needed in either lane**. | Same, with both gate records stored next to the verify score. |
+| Build the original redesign / first site from kit tokens with the bundled Website Sniper engine (full plumbing + self-audit) + run the 6-check finish gate, the SEO gate, and the 6-Lever re-audit (rebuild job) | Yes — the member's own agent builds and gates it; the engine spec + scanner are bundled, **no separate Website Sniper needed in either lane**. | Same, with all three gate records stored next to the verify score. |
 | Deliver the review page (slider + rebuild + record; social lane: no slider) + per-rebuild agent handoff (`recordRebuildResult`, `templates/per-rebuild-BUILD-PROMPT.template.md`) | Yes — on the member's own static host; the handoff prompt + package are files, not hosted features. | Same, via the house temp lane (pr-temp, 7-day expiry). |
 | The hosted Space itself: panel, stat tiles, stored requests, queue + write-back executor with instant dispatch + backstop drain (`getStudio`, `claimNextJob`, `drainQueue`) | **No** — plain Muse has no hosted Spaces, no queue, no stored record. The scoped lane runs the same job as agent work, step by step. | **Yes — this is the connected side.** |
-| Server-enforced gates (unapproved briefs, failing finish gates, and failing SEO gates refused in code) | No — the scoped lane relies on the member's agent following the runbook and the member's per-item approval. | Yes — enforced in `source/server/src/actions.ts`. |
+| Server-enforced gates (unapproved briefs, failing finish gates, failing SEO gates, and failing 6-Lever gates refused in code) | No — the scoped lane relies on the member's agent following the runbook and the member's per-item approval. | Yes — enforced in `source/server/src/actions.ts`. |
 | Credit spend, Whop entitlements, Mnemos, Affiliate Manager | **No — none of these exist unconnected, and this Space spends no credits in either lane.** | The Space itself still spends no credits; entitlements/Mnemos are ecosystem features, not Space features. |
 
 ## The on-ramp (after the first win — never a gate)
@@ -299,7 +345,8 @@ never a gate on the brief, the rebuild, or the delivery.
 - **Space shell screenshots.** See `screenshots/README.md` — result-view
   captures are real (pre-v1.1.0 UI); shell home/detail captures were not
   preserved by the inspection that verified them, and no v1.1.0 UI
-  captures (website/social toggle, SEO gate record) are in this kit yet.
+  captures (website/social toggle, SEO gate record) or v1.2.0 UI
+  captures (6-Lever baseline / gate records) are in this kit yet.
   The exact UI source is in the kit.
 - **No real social-lane end-to-end run yet.** The lane's gates were
   proved live in the house Space with test submissions/deliveries
@@ -324,8 +371,8 @@ never a gate on the brief, the rebuild, or the delivery.
   to the vendored `file:./vendor/space-sdk.tgz` (same tarball, sha256 in
   MANIFEST.json). Everything else in `source/` is a verbatim export of the
   live Space working tree (client, server, drizzle, `space.json`),
-  re-exported 2026-12-09 from the platform-v33 tree (migrations
-  0001–0005), minus build outputs (`dist/`, `.space-build/`),
+  re-exported 2026-12-09 from the live tree (migrations
+  0001–0006), minus build outputs (`dist/`, `.space-build/`),
   `node_modules/`, the live database (`app.db` — owner rows never
   travel), typecheck caches, audits, and the drizzle `meta/` journal
   (the v1.0.x kit carried no journal; the SQL files are the migrations).

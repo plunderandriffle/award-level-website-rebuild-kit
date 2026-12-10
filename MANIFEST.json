@@ -1,24 +1,24 @@
 {
   "repo": "plunderandriffle/award-level-website-rebuild-kit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "generated": "2026-12-09",
-  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. v1.1.0: source/ re-exported verbatim from the live Award-Level Website Rebuild Space (platform v33) on 2026-12-09 \u2014 migrations 0001-0005 (0004 SEO baseline + gate, 0005 no-website social lane), 12 actions incl. submitSocialBuild, space.json matching live (backstop 30m, drift resolved). Documented kit deviations (README \"Kit deviations\"): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz), drizzle meta/ journal not carried, bundled skills carry the seo-gaps scanner script but not house retest tooling, frontend-design skill.yaml restates its frontmatter. No owner rows travel: no app.db, no test rows, no seed data. Recompute and compare before relying on a copy.",
+  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. v1.2.0: source/ re-exported verbatim from the live Award-Level Website Rebuild Space on 2026-12-09 \u2014 migrations 0001-0006 (0004 SEO baseline + gate, 0005 no-website social lane, 0006 6-Lever baseline + gate), 12 actions incl. submitSocialBuild, recordBriefResult carrying leverBaseline and recordRebuildResult requiring leverGate, space.json matching live (backstop 30m). Documented kit deviations (README \"Kit deviations\"): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz), drizzle meta/ journal not carried, bundled skills carry the seo-gaps scanner script but not house retest tooling, frontend-design skill.yaml restates its frontmatter. No owner rows travel: no app.db, no test rows, no seed data. Recompute and compare before relying on a copy.",
   "files": {
     "ACTIONS.md": {
-      "sha256": "2c582267e55b37dfee1c156fa4c3255a678b455cc7bc379a4b42270a1470b9ce",
-      "bytes": 10620
+      "sha256": "3d836da7b5a8d7c370ba7bfb010b6fd367fff9641c4b205f3b09931365e26966",
+      "bytes": 13430
     },
     "AGENT37-BUILD.md": {
-      "sha256": "12567575c4f4ccb5ffab7cdff2802a9896b0f9fba11a4534cd397809e8959357",
-      "bytes": 10247
+      "sha256": "0003b40a4681e6c3fa154e04b4a2c5d7023edfa24a72219590ee94f001c6f7e1",
+      "bytes": 10744
     },
     "BUILD-PROMPT.md": {
-      "sha256": "7bb5cc6dcd25dc26f109ba68e490000a2c6abd6414913fbda7c6f26b1bb72639",
-      "bytes": 16436
+      "sha256": "9e68963181ca6a8e9e68ed306a988aea147b8191d63a78edc9f65f246ca6aa83",
+      "bytes": 20940
     },
     "EXECUTOR.md": {
-      "sha256": "6b21d00b6ea131fed16227ffbbee4bc04b0f53edf167e9c26506627c867afd9b",
-      "bytes": 18190
+      "sha256": "af3e6a9bea541a6359c8c86d596215c980a21ef792622c70162c43b5503a60e6",
+      "bytes": 23432
     },
     "KEYS.md": {
       "sha256": "ccda732c805d141766ca10e705e77874eb9cf6d41c079dd640b8077263081c01",
@@ -29,15 +29,15 @@
       "bytes": 3779
     },
     "README.md": {
-      "sha256": "cefc3f39b52ec732cd1ffe47e8275dc13f418f208f759be97f0882d113172a3e",
-      "bytes": 26125
+      "sha256": "1db78e3f9d6e914c52a31e9c38bff7f802a0114f8cfca66de3184c4f65685302",
+      "bytes": 29524
     },
     "SCHEMA.md": {
-      "sha256": "92e7536db92e9df646441e36bcd46573b08de4ddc0974ea9f386bdb3dbe78888",
-      "bytes": 5933
+      "sha256": "427f5f2bfbee6fd06a7bd11ef4f11ce7a4013932d1790591475166b22e65fcfd",
+      "bytes": 7195
     },
     "VERSION": {
-      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+      "sha256": "1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d",
       "bytes": 6
     },
     "screenshots/README.md": {
@@ -117,8 +117,8 @@
       "bytes": 610
     },
     "source/client/src/App.tsx": {
-      "sha256": "fb9701e52a73e149ca29805966f249af4092c8bf763cf8a963125d03b4af6d1d",
-      "bytes": 52654
+      "sha256": "6b2cf9829355cd9e42edf532904fae48e56017246937efa671fd84e34f726fc9",
+      "bytes": 63452
     },
     "source/client/src/api.ts": {
       "sha256": "b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69",
@@ -160,17 +160,21 @@
       "sha256": "ef48f34362ad20a018eb64f796f3828049f88e5742d5a2ed8b1b48b0d6ef9d4c",
       "bytes": 587
     },
+    "source/drizzle/0006_add_6_lever_baseline_and_gate.sql": {
+      "sha256": "a1ad73637e1f324c4d62d2e6b1e9eb3c69df3f46143360fa1c140ee08f95cb18",
+      "bytes": 153
+    },
     "source/package.json": {
       "sha256": "d9c5fcd1baa2b238424b5e51333dadeea1ebdf055c9f2cda12e41240e534da17",
       "bytes": 929
     },
     "source/server/src/actions.ts": {
-      "sha256": "3bd06abe883eecba4cc30d10766dc6b145585b909ece5ae7b70647e8e0dbae89",
-      "bytes": 68154
+      "sha256": "405a4f72c580ffacc8a45e23521cdfc706115126d9438c584906f539653ba00a",
+      "bytes": 91042
     },
     "source/server/src/schema.ts": {
-      "sha256": "ac42deb84414783d766f97f08e54f444a73cef4c939f78fd264ab9a8afc225db",
-      "bytes": 2202
+      "sha256": "03d29625b2e6518ccdbf05a7032adf5609c04dee621deec439d0a80a535d12d1",
+      "bytes": 2294
     },
     "source/server/tsconfig.json": {
       "sha256": "5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5",
@@ -189,8 +193,8 @@
       "bytes": 2459556
     },
     "templates/per-rebuild-BUILD-PROMPT.template.md": {
-      "sha256": "0d2c638b90787f169ec93c45ed1c8f3e5341cecde9acdc3da2890a6b7621f703",
-      "bytes": 6763
+      "sha256": "a755084be23024598a8f27042efb1cb3cb151249969faa955ce9bc691a93e332",
+      "bytes": 8019
     }
   }
 }

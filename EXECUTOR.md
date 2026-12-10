@@ -30,7 +30,9 @@ dispatch code in `source/server/src/actions.ts`
 
 1. Member submits a website URL + niche.
 2. Executor captures the live site and band-maps it, scans the original
-   with the house seo-gaps scanner to set the **SEO baseline**, shortlists
+   with the house seo-gaps scanner to set the **SEO baseline**, audits
+   the original with the **6-Lever Obsession Audit** to set the
+   **6-Lever baseline**, shortlists
    3 Awwwards winners in the niche with full design DNA (palette, stack,
    awards), and writes a cited design brief.
 3. Member approves the brief in the Space. No rebuild starts before
@@ -38,8 +40,9 @@ dispatch code in `source/server/src/actions.ts`
    brief, and the executor never starts one on its own.
 4. Executor rebuilds the site section by section under the Design
    Engine contract **with Website Sniper as the build engine**, scores
-   the rebuild against the brief (verify), runs the finish gate AND the
-   SEO gate, and delivers the finished, verify-scored redesign as a page
+   the rebuild against the brief (verify), runs the finish gate, the
+   SEO gate, AND the 6-Lever gate, and delivers the finished,
+   verify-scored redesign as a page
    the member reviews. Nothing is published, posted, or sent anywhere.
 
 **No-website (social) lane** (v1.1.0 — the business has NO website, e.g.
@@ -55,9 +58,10 @@ a food truck on Instagram + Facebook only):
    exists to scan.
 3. Member approves the brief (same server-enforced gate).
 4. Executor builds the first site with Website Sniper as the build
-   engine; delivery must clear the **absolute 80/100 seo-gaps bar**
-   (plus all companion files + schema + self-audit) or the server
-   refuses it.
+   engine; delivery must clear the **absolute bars — 80/100 seo-gaps
+   and 36/60 on the 6-Lever Obsession Audit with TRY and CHOOSE each
+   at or above 6** (plus all companion files + schema + self-audit) or
+   the server refuses it.
 
 ## Each run
 
@@ -91,6 +95,32 @@ a food truck on Instagram + Facebook only):
   refuses any delivery that scores below it. Never estimate, round
   toward a nicer number, or substitute a different scorer. The brief
   itself carries an SEO section stating the baseline and the gate.
+- **6-Lever baseline (step 1c, mandatory):** audit the member's
+  ORIGINAL site with the **6-Lever Obsession Audit** — the page as a
+  cold, impatient first-time stranger who knows none of the business's
+  jargon. FIRST state the ONE action the page wants that stranger to
+  take. Then score each lever 1–10 from the crawled page,
+  evidence-based, never a bare number — every lever carries a score,
+  one line of measured evidence, and the exact leak: TRY (win before
+  the ask — a usable input / preview / working example BEFORE any
+  email / sign-up / login / card wall; first screen pre-filled, line 1
+  carrying the payoff); CHOOSE (COUNT every competing clickable in the
+  first viewport — nav, buttons, links, pop-ups, tiers, cards — memory
+  holds ~4; is there ONE obvious next step?); WANT (curiosity gap /
+  50-50 anticipation / escalating stakes vs a predictable hero → grid
+  → features → FAQ march; strongest proof above the first ask, not
+  buried); RETURN (unfinished progress above 0%, a pre-filled or
+  half-built thing, milestone proximity, an open loop); STAY (a
+  personal asset started on the page — saved job, score, scoreboard,
+  their own data, a streak — the visitor would lose by leaving); SHOW
+  (ONE concrete screenshot-worthy artifact + og/social meta so a
+  shared link renders as an artifact). Record it as the brief's
+  `leverBaseline` (total = the sum of the six scores, /60). This
+  baseline is the second bar the rebuild must clear. Never estimate,
+  soften, or round a score toward a nicer number. The brief itself
+  carries a 6-Lever section: the baseline total, the weakest lever
+  named with its leak, and the requirement that the rebuild must not
+  regress the total and must clear TRY and CHOOSE at or above 6.
 - **ALSO at brief time:** take a full-page screenshot of the member's
   live site (desktop width 1280) and store it with the delivery assets
   as the BEFORE image for the delivery slider. This capture must happen
@@ -123,12 +153,13 @@ a food truck on Instagram + Facebook only):
   in `designEngine.critiqueNotes`.
 - **Draft the cited design brief:** the member site's band map, the 3
   references with DNA + citations, the section-by-section rebuild plan,
-  the motion notes, the SEO section (baseline + gate, above), and the
+  the motion notes, the SEO section (baseline + gate, above), the
+  6-Lever section (baseline + gate, above), and the
   explicit evidence gaps. Inspiration only: an ORIGINAL redesign
   direction, never a copy of any winner's design.
 - **Write back** with `recordBriefResult`: capture, references (exactly
-  3), briefText, designEngine provenance, and `originalSeo` (the
-  baseline). The Space stores the brief and marks the request
+  3), briefText, designEngine provenance, `originalSeo` (the SEO
+  baseline), and `leverBaseline` (the 6-Lever baseline). The Space stores the brief and marks the request
   brief-ready — awaiting the member's approval.
 
 #### Social lane (no website)
@@ -147,10 +178,14 @@ a food truck on Instagram + Facebook only):
   inventing a fixed address. Never scrape or republish the business's
   IG/FB photos as site assets without noting they are the owner's own
   photos to supply at build time.
-- **NO SEO baseline:** do NOT run seo-gaps on a non-existent site and do
-  NOT invent a baseline score. Write back `originalSeo: null`. The brief
-  states the lane's gate plainly: the finished new site must score at or
-  above **80/100** on a seo-gaps re-scan or the server refuses delivery.
+- **NO SEO baseline, NO 6-Lever baseline:** do NOT run seo-gaps on a
+  non-existent site, do NOT invent 6-Lever scores for a page that does
+  not exist, and do NOT invent a baseline score. Write back
+  `originalSeo: null` and `leverBaseline: null`. The brief
+  states the lane's gates plainly: the finished new site must score at or
+  above **80/100** on a seo-gaps re-scan AND total at or above
+  **36/60** on a 6-Lever Obsession Audit of the delivered page with
+  TRY and CHOOSE each at or above 6, or the server refuses delivery.
 - Shortlist 3 Awwwards winners in or near the niche (for a food truck:
   restaurant / food & drink winners), load the Design Engine + two-pass
   critique exactly as the website lane, and write a cited brief for a
@@ -158,7 +193,9 @@ a food truck on Instagram + Facebook only):
   social-first business (tap-to-call / directions, "Find us today"
   linked to Instagram, menu at a glance, catering/booking enquiry where
   the profiles support it) and an SEO section carrying the absolute bar
-  and the full Sniper plumbing requirement. Local SEO matters most
+  and the full Sniper plumbing requirement, plus a 6-Lever section
+  carrying the absolute 36/60 bar (TRY and CHOOSE at or above 6).
+  Local SEO matters most
   here: name, service area, and social links consistent everywhere.
 
 ### rebuild
@@ -217,6 +254,46 @@ a food truck on Instagram + Facebook only):
     empty `coreFailures`, and every required SEO check at `pass` with
     measured evidence. The server re-verifies all of it and refuses
     anything short.
+- **6-Lever gate — run before writing back; it blocks delivery like
+  the other two gates:**
+  - **LEVER-1.** Re-audit the DELIVERED page with the 6-Lever
+    Obsession Audit — the identical method and rubric used for the
+    baseline (step 1c). Audit as a cold, impatient first-time
+    stranger. State the ONE action the delivered page wants first.
+    Score each lever 1–10 from the delivered page itself,
+    evidence-based, never a bare number: TRY — a win / usable input /
+    preview / working example BEFORE any email, sign-up, login, or
+    card wall, first screen pre-filled or a working example, line 1
+    carrying the payoff; CHOOSE — COUNT every competing clickable in
+    the first viewport and put the count in the evidence (memory
+    holds ~4; there must be ONE obvious next step); WANT — curiosity
+    gap / 50-50 anticipation / escalating stakes rather than a
+    predictable hero → grid → features → FAQ march, strongest
+    specific proof ABOVE the first ask; RETURN — unfinished progress
+    above 0%, a pre-filled or half-built thing, milestone proximity,
+    an open loop; STAY — a personal asset started on the page the
+    visitor would lose by leaving; SHOW — ONE concrete
+    screenshot-worthy artifact plus og/social meta. Every lever
+    carries score + measured evidence + the exact leak; any lever
+    under 6 must ALSO carry its concrete fix.
+  - **LEVER-2.** Compare: website lane — the rebuild's total must be
+    AT OR ABOVE the original site's baseline total recorded with the
+    brief, AND TRY and CHOOSE must each be at or above 6 (the money
+    levers — when they fail, every other lever starves). Social
+    lane — total AT OR ABOVE the absolute bar 36/60 with TRY and
+    CHOOSE each at or above 6, and `originalTotal` reported as 36.
+    Below the bar on any of these = NOT done: work the ranked fix
+    list (Score → Exact Leak → Concrete Fix, highest impact first),
+    fix the page, and re-audit. Never write back a regressed total or
+    a money lever under 6, never soften a leak away.
+  - **Write back** the full `leverGate` record with
+    `recordRebuildResult` (shape in `ACTIONS.md`): `method` naming
+    the 6-Lever Obsession Audit, the delivered page as `auditedUrl`,
+    `originalTotal`, the six lever records, `total` (the sum of the
+    six scores), and `fixes` ranked highest-impact first covering
+    every lever under 6. The server re-verifies all of it — method,
+    sum, baseline comparison, money levers, fixes — and refuses
+    anything short, ending the refusal with the ranked fix list.
 - **Publish** the redesign on the delivery lane as a page built to the
   "Delivery page" standard below, and **score it against the brief
   (verify)**: band-map coverage (every planned section present, in
@@ -226,8 +303,8 @@ a food truck on Instagram + Facebook only):
   with the real reason, not a shipped substandard page.
 - **Complete the agent handoff** below before writing back.
 - **Write back** with `recordRebuildResult`: deliveryUrl, verifyScore,
-  verifyNotes, finishGate, seoGate. The Space marks the request ready
-  (delivered) — only if BOTH gates pass server-side.
+  verifyNotes, finishGate, seoGate, leverGate. The Space marks the request ready
+  (delivered) — only if ALL THREE gates pass server-side.
 
 ### Agent handoff (standing delivery step)
 
@@ -238,7 +315,8 @@ the agent handoff and its downloadable package:
    Space record only: approved brief, capture/band map, the 3 Awwwards
    references + design DNA, Design Engine provenance (contract, trade
    sheet, token palette, kit components), the actual delivered output
-   files, the finish-gate record, evidence gaps, and the verify checklist
+   files, the finish-gate record, the SEO gate record, the 6-Lever
+   gate record, evidence gaps, and the verify checklist
    the member's agent must rerun. No invented facts; missing record
    fields are named as gaps. Skeleton:
    `templates/per-rebuild-BUILD-PROMPT.template.md` — a completed
@@ -278,15 +356,18 @@ warm skin) in this order:
    rebuild page as a sibling file, framed in at full height, with a link
    to open it on its own page).
 3. **The record**: verify score + verify notes, the Design Engine
-   finish-gate checklist with each check's status, and the SEO gate
+   finish-gate checklist with each check's status, the SEO gate
    record (original → rebuild score with delta, category scores,
-   companion-file + schema checklists) — the same record written back
+   companion-file + schema checklists), and the 6-Lever gate record
+   (original → rebuild per-lever scores with the total delta, each
+   lever's evidence + leak) — the same record written back
    to the Space.
 
 **Social-lane exception:** a first site has no original page, so there
 is no BEFORE screenshot and no slider — the delivery page leads with
 the new site itself, then the record, with the SEO gate shown against
-the absolute 80 bar. Never fake a "before" from a social profile
+the absolute 80 bar and the 6-Lever gate shown against the absolute
+36/60 bar. Never fake a "before" from a social profile
 screenshot.
 
 No website-lane delivery page ships without the slider. If the BEFORE screenshot

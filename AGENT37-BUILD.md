@@ -51,7 +51,7 @@ Per-piece mapping (one row per Muse-only piece of the original):
 | Space actions surface | Service endpoints / CLI commands you expose, one per action in `ACTIONS.md` (`submitRebuild`, `submitSocialBuild`, `getStudio`, `getRebuild`, `approveBrief`, `rejectBrief`, `removeRebuild`, `claimNextJob`, `recordBriefResult`, `recordRebuildResult`, `recordJobFailure`, `drainQueue`) | Run the primary action, read the result row back over HTTP / from the store |
 | Hosted gateway actions | Bridge MCP tools if this instance is wired with the owner's per-member bridge token; otherwise the scoped/local lane (the member's own agent does the work, step by step) | Bridge read-back (`list_my_offers` shows the member's record), or the lane stated plainly |
 | Super Muse shell | This chat + the service's own pages | State shown to the owner + read back over HTTP |
-| Server-enforced approval + SEO gates | Enforce the same refusals in your service code: rebuild job refused on an unapproved brief; brief write-back refused unless provenance names the real Design Engine contract, and (website lane) refused on a null / non-seo-gaps baseline; social submit refused with no social profile; rebuild write-back refused unless all six finish-gate checks pass AND the SEO gate passes (Website Sniper provenance, seo-gaps score at/above baseline — or at/above the absolute 80 bar for a no-website business — all four companion files, LocalBusiness + FAQPage schema, zero Sniper self-audit core failures, all required SEO checks pass) | Exercise each refusal path once and record the refusal (BUILD-PROMPT Step 4) |
+| Server-enforced approval + SEO + 6-Lever gates | Enforce the same refusals in your service code: rebuild job refused on an unapproved brief; brief write-back refused unless provenance names the real Design Engine contract, and (website lane) refused on a null / non-seo-gaps SEO baseline or a null / non-6-Lever baseline (or a 6-Lever total that is not the sum of its six scores); social submit refused with no social profile; rebuild write-back refused unless all six finish-gate checks pass AND the SEO gate passes (Website Sniper provenance, seo-gaps score at/above baseline — or at/above the absolute 80 bar for a no-website business — all four companion files, LocalBusiness + FAQPage schema, zero Sniper self-audit core failures, all required SEO checks pass) AND the 6-Lever gate passes (6-Lever Obsession Audit of the delivered page: total at/above the original's baseline — or at/above the absolute 36/60 bar for a no-website business — TRY and CHOOSE each at or above 6, every lever under 6 carrying a concrete fix, refusals ending with the ranked fix list) | Exercise each refusal path once and record the refusal (BUILD-PROMPT Step 4) |
 | Instant dispatch + backstop drain | On-demand: your service dispatches the executor (you) when a submit/approve lands. Backstop: a scheduled job on this instance (cron / systemd timer / the platform's scheduler) that calls `drainQueue` — every 30m per the live Space record (re-exported 2026-12-09; the v1.0.x daily note was stale) | Submit → executor starts without waiting for the schedule; backstop job listed as registered + enabled |
 | Delivery page (temp lane) | Your own static host / temp publish of choice (the house route is pr-temp, 7-day expiry — a house variant, not the only route). The page standard is the same: slider first, then the rebuild, then the record | Live page returns 200; slider images load; handoff section present |
 
@@ -94,11 +94,12 @@ and report which — never substitute a guess.
    SDK; `space.json` carries the one backstop interval (30m, live).
    Verification: dependency install completes; `space.json` carries one
    interval.
-2. **Data model** (Step 3) — apply the five migrations; verify both
+2. **Data model** (Step 3) — apply the six migrations; verify both
    tables exist and accept a test insert + delete.
 3. **Actions as service endpoints** (Step 4) — port the 12 actions to
    your runtime with the same refusal gates (approval, Design Engine
-   provenance, SEO baseline/gate, social-submit); verify the typecheck /
+   provenance, SEO baseline/gate, 6-Lever baseline/gate,
+   social-submit); verify the typecheck /
    lint equivalent is clean and each refusal path refuses once.
 4. **Client** (Step 5) — serve `source/client/`; verify the bundle
    builds and the home view renders over HTTP.
@@ -111,16 +112,16 @@ and report which — never substitute a guess.
    verbatim. Verification: file reads + a diff of theme tokens vs kit.
 7. **First win** (Step 8) — run the primary flow end to end on the
    owner's own site: submit → brief (capture + BEFORE screenshot +
-   seo-gaps baseline + 3 live-verified Awwwards winners + cited brief +
+   seo-gaps baseline + 6-Lever baseline + 3 live-verified Awwwards winners + cited brief +
    two-pass critique) → owner approves → rebuild with the bundled
    Website Sniper engine (**no separate Website Sniper product, Space,
    or kit is needed on this path either** — the engine spec is
    `skills/website-sniper-engine/`, its keys are the Exa + Cloudflare
-   rows in KEYS.md) + six-check finish gate + SEO gate → delivery page
+   rows in KEYS.md) + six-check finish gate + SEO gate + 6-Lever gate → delivery page
    (slider + rebuild + record) + per-rebuild agent handoff. Read the
    result back over HTTP and show the owner. A no-website owner runs
-   the same flow via the social lane (capture from IG/FB, no baseline,
-   absolute 80 bar, no slider).
+   the same flow via the social lane (capture from IG/FB, no baselines,
+   absolute bars 80/100 SEO + 36/60 6-Lever, no slider).
 8. **Per-rebuild handoff** — every delivery ships a completed
    `BUILD-PROMPT.md` generated from that rebuild's record only
    (`templates/per-rebuild-BUILD-PROMPT.template.md`), a "Take it to

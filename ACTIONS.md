@@ -9,7 +9,7 @@ restated; the source file is authoritative where they differ.
 ### `getStudio` — studio overview
 - Request: `{}`.
 - Response: `{ stats: { total, awaitingApproval, inProgress, delivered, newSites }, requests: [summary] }` — newest first. `newSites` counts social-lane (`sourceType: "social"`) requests.
-- Summary: `{ id, siteUrl, niche, status, sourceType, businessName | null, instagramUrl | null, facebookUrl | null, googleUrl | null, location | null, verifyScore | null, originalSeoScore | null, rebuildSeoScore | null, deliveryUrl | null, created_at, updated_at }`.
+- Summary: `{ id, siteUrl, niche, status, sourceType, businessName | null, instagramUrl | null, facebookUrl | null, googleUrl | null, location | null, verifyScore | null, originalSeoScore | null, rebuildSeoScore | null, originalLeverTotal | null, rebuildLeverTotal | null, deliveryUrl | null, created_at, updated_at }`.
 - Stats: `awaitingApproval` counts `brief-ready`; `inProgress` counts
   `brief-pending` / `approved` / `rebuilding`; `delivered` counts `ready`.
 
@@ -34,9 +34,11 @@ restated; the source file is authoritative where they differ.
   `sourceType: "social"` and `siteUrl` set to the primary social profile,
   queues a `brief` job, dispatches the brief executor immediately.
   Capture and brief come from the social profiles (plus Google Business
-  if supplied) only — never invented. There is **no SEO baseline** for
-  this lane; delivery is held to an absolute 80/100 seo-gaps bar instead
-  (see `recordRebuildResult`).
+  if supplied) only — never invented. There is **no SEO baseline and
+  no 6-Lever baseline** for this lane; delivery is held to absolute
+  bars instead — 80/100 seo-gaps and 36/60 on the 6-Lever Obsession
+  Audit with TRY and CHOOSE each at or above 6 (see
+  `recordRebuildResult`).
 
 ### `getRebuild` — one request in full
 - Request: `{ id }`.
@@ -46,7 +48,9 @@ restated; the source file is authoritative where they differ.
   `originalSeoScore`, `rebuildSeoScore`) + `capture | null`,
   `references[]`, `briefText | null`, `designEngine | null`,
   `finishGate | null`, `originalSeo | null` (the SEO baseline object),
-  `seoGate | null` (the delivery SEO gate record), `businessNotes | null`,
+  `seoGate | null` (the delivery SEO gate record),
+  `originalLevers | null` (the 6-Lever baseline object), `leverGate | null`
+  (the delivery 6-Lever gate record), `businessNotes | null`,
   `approved_at | null`, `approvalNote | null`, `rejected_at | null`,
   `rejectionReason | null`, `deliveryUrl | null`, `verifyScore | null`,
   `verifyNotes | null`, `failureReason | null`, timestamps.
@@ -83,7 +87,7 @@ restated; the source file is authoritative where they differ.
   request to `rebuilding`.
 
 ### `recordBriefResult` — brief write-back
-- Request: `{ rebuildId, jobId, capture: { summary (max 3000), sections: [{ name, heading, notes }] (max 40), palette: ["#hex"] (max 20), stackNotes (max 3000) }, references: exactly 3 × { title, url, sourceUrl, palette, stack, awards, notes }, briefText (20–30,000 chars), designEngine: { contractPath, contractVersion, tradeSheet, palette: [{ token, hex, role }] (1–24), displayType, bodyType, heroPattern, critiqueNotes (1–4000 chars) }, originalSeo: { scanner, scannedUrl, score (0–100), grade, categoryScores: { technical, content, aiReadiness, local, performance }, checksSummary: { passed, warned, failed, measured }, limited, topGaps: […] (max 10) } | null (optional) }`.
+- Request: `{ rebuildId, jobId, capture: { summary (max 3000), sections: [{ name, heading, notes }] (max 40), palette: ["#hex"] (max 20), stackNotes (max 3000) }, references: exactly 3 × { title, url, sourceUrl, palette, stack, awards, notes }, briefText (20–30,000 chars), designEngine: { contractPath, contractVersion, tradeSheet, palette: [{ token, hex, role }] (1–24), displayType, bodyType, heroPattern, critiqueNotes (1–4000 chars) }, originalSeo: { scanner, scannedUrl, score (0–100), grade, categoryScores: { technical, content, aiReadiness, local, performance }, checksSummary: { passed, warned, failed, measured }, limited, topGaps: […] (max 10) } | null (optional), leverBaseline: { method, auditedUrl, oneAction, levers: { try, choose, want, return, stay, show } — each { score (int 1–10), evidence (1–2000 chars), leak (1–2000 chars), fix (max 2000, default "") }, total (int 6–60) } | null (optional) }`.
 - Response: `{ ok: true }`.
 - Behavior: **refuses provenance that does not name the real Design
   Engine contract** (`contractPath` must contain `design-engine` and end
@@ -96,9 +100,22 @@ restated; the source file is authoritative where they differ.
   request is refused). For a social-lane request `originalSeo` is null —
   there is no site to scan — and the brief states the absolute 80/100
   bar instead.
+  **6-Lever baseline (v1.2.0):** for a website-lane request,
+  `leverBaseline` is the original site's baseline from the **6-Lever
+  Obsession Audit** — the page audited as a cold, impatient first-time
+  stranger: the ONE action it wants (`oneAction`), then six lever
+  scores 1–10 (TRY / CHOOSE / WANT / RETURN / STAY / SHOW), each with
+  measured evidence and the exact leak (rubric in `BUILD-PROMPT.md`
+  Step 4). `method` must name the 6-Lever Obsession Audit (it must
+  include "6-Lever") and `total` must equal the sum of the six scores,
+  or the write-back is refused; a null 6-Lever baseline on a
+  website-lane request is refused. For a social-lane request
+  `leverBaseline` must be null — there is no page to audit — and the
+  brief states the absolute 36/60 bar (TRY and CHOOSE at or above 6)
+  instead; a non-null baseline on a social request is refused.
 
 ### `recordRebuildResult` — rebuild write-back
-- Request: `{ rebuildId, jobId, deliveryUrl, verifyScore (0–100 int), verifyNotes (1–5000 chars), finishGate: { contractPath, contractVersion, tradeSheet, kitComponents: […] (max 40), checks: [{ id, label, status: "pass" | "fail", detail }] }, seoGate: { buildEngine, scanner, originalScore (0–100), rebuildScore (0–100), rebuildGrade, categoryScores: { technical, content, aiReadiness, local, performance }, companionFiles: { sitemapXml, llmsTxt, llmsFullTxt, robotsTxt } (booleans), schemaTypes: […] (max 30), coreFailures: […] (max 30), checks: [{ id, label, status: "pass" | "fail", detail }] (1–30) } }`.
+- Request: `{ rebuildId, jobId, deliveryUrl, verifyScore (0–100 int), verifyNotes (1–5000 chars), finishGate: { contractPath, contractVersion, tradeSheet, kitComponents: […] (max 40), checks: [{ id, label, status: "pass" | "fail", detail }] }, seoGate: { buildEngine, scanner, originalScore (0–100), rebuildScore (0–100), rebuildGrade, categoryScores: { technical, content, aiReadiness, local, performance }, companionFiles: { sitemapXml, llmsTxt, llmsFullTxt, robotsTxt } (booleans), schemaTypes: […] (max 30), coreFailures: […] (max 30), checks: [{ id, label, status: "pass" | "fail", detail }] (1–30) }, leverGate: { method, auditedUrl, originalTotal (int 0–60), levers: { try, choose, want, return, stay, show } — each { score (int 1–10), evidence, leak, fix }, total (int 6–60), fixes: [{ lever, leak, fix }] (max 6, default []) } }`. `leverGate` is REQUIRED — a delivery write-back without it is refused.
 - Response: `{ ok: true }`.
 - Behavior: **refuses unapproved briefs** (no `approvedAt`, or status
   outside `approved` / `rebuilding`) and **refuses any delivery whose
@@ -129,6 +146,25 @@ restated; the source file is authoritative where they differ.
     6. `llms-full-txt-present` — llms-full.txt shipped (full site text in markdown)
     7. `robots-ai-allowed` — robots.txt shipped and explicitly allows the AI crawlers (GPTBot, ClaudeBot, PerplexityBot, …)
     8. `sniper-self-audit-clean` — Website Sniper self-audit run over the built HTML + companion files — zero core failures
+  **6-Lever gate (v1.2.0) — refuses any delivery that fails it:**
+  - `method` must name the **6-Lever Obsession Audit** (it must include
+    "6-Lever"); a substitute scoring method is refused. `total` must
+    equal the sum of the six lever scores.
+  - Website lane: `total` must be **at or above the 6-Lever baseline**
+    recorded with the brief, and `originalTotal` must match that
+    baseline. (A brief that predates the 6-Lever wiring has no recorded
+    baseline: the executor audits the original itself and reports that
+    real total as `originalTotal`.)
+  - Social lane: `total` must be at or above the **absolute bar 36/60**,
+    and `originalTotal` must report that bar (36), not an invented
+    baseline.
+  - **TRY and CHOOSE — the money levers — must each score at or above
+    6.** Any lever under 6 must carry a concrete `fix` in its lever
+    record.
+  - Every 6-Lever refusal ends with the **ranked fix list** (Score →
+    Exact Leak → Concrete Fix, highest impact first, from the gate's
+    `fixes` array) so the build loop fixes and re-audits instead of
+    guessing.
   The six required finish-gate checks (id — label):
   1. `five-width-render` — Rendered screenshots inspected at 360 / 768 /
      1024 / 1440 / 1920 — no overflow, drift, clipped text, or broken images

@@ -109,6 +109,18 @@ On the member's production stack, produce the equivalent page/template, styles, 
 
 On the member's production stack, the adaptation must hold this gate too: re-run the seo-gaps scanner on the production result and confirm it scores at or above the original score above, with the same companion files and schema shipped.
 
+## 6-Lever gate record from the delivered rebuild (6-Lever Obsession Audit)
+
+- Method: {{LEVER_GATE_METHOD}} (6-Lever Obsession Audit — the delivered page audited as a cold, impatient first-time stranger)
+- Audited URL: {{LEVER_GATE_AUDITED_URL}}
+- The ONE action the original page wants: {{LEVER_BASELINE_ONE_ACTION}}
+- Original total: {{LEVER_GATE_ORIGINAL_TOTAL}}/60 (website lane: the original site's 6-Lever baseline recorded with the brief; social lane: the absolute bar, 36)
+- Rebuild total: {{LEVER_GATE_TOTAL}}/60
+- Per-lever original → rebuild: {{LEVER_PER_LEVER_ORIGINAL_TO_REBUILD_WITH_EVIDENCE_AND_LEAK}}
+- Ranked fixes (Score → Exact Leak → Concrete Fix): {{LEVER_GATE_FIXES_RANKED}}
+
+On the member's production stack, the adaptation must hold this gate too: re-audit the production result with the 6-Lever Obsession Audit and confirm its total is at or above the original total above, with TRY and CHOOSE each at or above 6.
+
 ## Verify checklist — re-run on your side
 
 Do not call the production adaptation done until you have rerun and recorded each item:
@@ -123,6 +135,7 @@ Do not call the production adaptation done until you have rerun and recorded eac
 - [ ] Confirm motion follows the brief and `prefers-reduced-motion` is respected.
 - [ ] Confirm no Awwwards screenshots or assets were republished and the result is an original adaptation, not a copy of a reference site.
 - [ ] Re-run the house seo-gaps scanner on the production result: score at or above the SEO gate's original score, all four companion files (`sitemap.xml`, `llms.txt`, `llms-full.txt`, `robots.txt`) shipped and reachable, LocalBusiness-subtype + FAQPage schema present and matching the visible FAQ, and the Website Sniper self-audit clean (zero core failures).
+- [ ] Re-audit the production result with the 6-Lever Obsession Audit (identical method to the gate record above): total at or above the original total, TRY and CHOOSE each at or above 6, every lever scored from the page itself with evidence + exact leak, and a concrete fix recorded for any lever under 6.
 - [ ] Record the production verify score, notes, and honest shortfalls for the member before asking the member to approve deployment.
 
 ## Known evidence gaps and shortfalls

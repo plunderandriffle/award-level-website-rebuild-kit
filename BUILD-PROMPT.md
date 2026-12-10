@@ -98,7 +98,7 @@ report is given and the owner says go.
 1. Copy `source/` to the build location. It is the Space's working tree:
    React client (`client/src/App.tsx` + `api.ts` + `theme.css`), server
    actions (`server/src/actions.ts`, `server/src/schema.ts`), Drizzle
-   migrations (`drizzle/0001`–`0005`), `space.json`, `package.json`,
+   migrations (`drizzle/0001`–`0006`), `space.json`, `package.json`,
    `bunfig.toml`, `tsconfig.base.json`.
 2. The SDK is vendored: `source/vendor/space-sdk.tgz`, wired in
    `source/package.json` as `file:./vendor/space-sdk.tgz`. Do not repoint
@@ -114,11 +114,12 @@ report is given and the owner says go.
 
 ## Step 3 — Data model
 
-Apply the five Drizzle migrations in order (`drizzle/0001_initial.sql`,
+Apply the six Drizzle migrations in order (`drizzle/0001_initial.sql`,
 `0002_create_rebuild_requests_and_jobs.sql`,
 `0003_add_design_engine_provenance_and_finish_gate.sql`,
 `0004_add_seo_baseline_and_seo_gate.sql`,
-`0005_add_no_website_social_lane.sql`). They create:
+`0005_add_no_website_social_lane.sql`,
+`0006_add_6_lever_baseline_and_gate.sql`). They create:
 
 - `rebuild_requests` — one row per rebuild: `site_url`, `niche`,
   `source_type` (`website` | `social`, migration 0005), the social-lane
@@ -128,7 +129,8 @@ Apply the five Drizzle migrations in order (`drizzle/0001_initial.sql`,
   → `ready`; also `failed`, `rejected`), `capture_json`,
   `references_json`, `brief_text`, `design_engine_json`,
   `finish_gate_json`, `seo_baseline_json` + `seo_gate_json` (migration
-  0004), approval/rejection fields, `delivery_url`,
+  0004), `lever_baseline_json` + `lever_gate_json` (migration 0006),
+  approval/rejection fields, `delivery_url`,
   `verify_score`, `verify_notes`, `failure_reason`, timestamps.
 - `jobs` — one row per brief/rebuild job: `rebuild_id`, `type`
   (`brief` | `rebuild`), `status` (`queued` → `claimed` → `done` /
@@ -151,8 +153,11 @@ server-enforced gates are part of the spec, not optional:
 - `recordBriefResult` refuses provenance whose `contractPath` does not
   name the real Design Engine contract (`design-engine` + `DESIGN.md`);
   refuses a website-lane SEO baseline that does not name the seo-gaps
-  scanner; and refuses a null baseline on a website-lane request (the
-  social lane's null baseline is the only accepted null).
+  scanner; refuses a website-lane 6-Lever baseline whose `method` does
+  not name the 6-Lever Obsession Audit or whose `total` is not the sum
+  of its six lever scores; and refuses a null SEO or 6-Lever baseline
+  on a website-lane request (the social lane's null baselines are the
+  only accepted nulls).
 - `recordRebuildResult` refuses unapproved briefs, refuses any
   delivery whose finish gate is missing a required check or carries a
   fail, and refuses any delivery that fails the **SEO gate**:
@@ -161,8 +166,62 @@ server-enforced gates are part of the spec, not optional:
   or below the absolute 80 bar (social lane), a missing companion file
   (`sitemap.xml` / `llms.txt` / `llms-full.txt` / `robots.txt`), missing
   LocalBusiness-family or FAQPage schema, Sniper self-audit core
-  failures, or a missing/failed required SEO check — both gates block,
-  they do not advise.
+  failures, or a missing/failed required SEO check; and refuses any
+  delivery that fails the **6-Lever gate** (next section): a `method`
+  that does not name the 6-Lever Obsession Audit, a `total` that is not
+  the sum of its six lever scores, a total below the original site's
+  recorded baseline (social lane: below the absolute 36/60 bar, with
+  `leverGate.originalTotal` reporting that bar), TRY or CHOOSE under
+  6, or any lever under 6 without a concrete fix — every 6-Lever
+  refusal ends with the ranked fix list. All three gates block, they
+  do not advise.
+**The 6-Lever gate (v1.2.0 — the third blocking gate).** The method
+is the **6-Lever Obsession Audit**: audit the page as a cold, impatient
+first-time stranger who knows none of the business's jargon. FIRST
+state the ONE action the page wants that stranger to take
+(`oneAction`). Then score each lever 1–10 from the crawled page —
+evidence-based, never a bare number: every lever carries a `score`,
+one line of measured `evidence` (what was actually observed/counted),
+the exact `leak` in one line, and a `fix` (required non-empty for any
+lever under 6 at delivery). The rubric:
+
+- **TRY** (win them in 30 seconds) — is there a win before the ask: a
+  usable input, preview, or working example BEFORE any email / sign-up
+  / login / card wall? Is the first screen pre-filled or a working
+  example rather than a blank page? Does line 1 carry the payoff?
+- **CHOOSE** (automatic first click) — COUNT every competing clickable
+  element in the first viewport/screen (nav items, buttons, links,
+  pop-ups, pricing tiers, cards) and put the count in the evidence;
+  human short-term memory holds ~4, so a page asking for many more
+  competing first clicks leaks. Is there ONE obvious next step?
+- **WANT** (dopamine & stair-stepping) — is the page predictable
+  top-to-bottom (hero → grid → features → FAQ = leak) or does it carry
+  a curiosity gap / 50-50 anticipation / escalating stakes? Where does
+  the strongest specific proof sit — above the first ask, or buried?
+- **RETURN** (bring them back without spam) — is there unfinished
+  progress a visitor would return to: progress started above 0%, a
+  pre-filled or half-built thing, proximity to a milestone, an open
+  loop / connected narrative? Or is it a one-visit brochure?
+- **STAY** (make leaving feel like a loss) — does the page start
+  building a personal asset the visitor would lose by leaving: a saved
+  job, a score, a scoreboard, their own data, a streak — or is there
+  nothing of theirs on it?
+- **SHOW** (users as free marketing) — is there ONE concrete
+  screenshot-worthy artifact (results card, identity card, an
+  "I discovered…" moment, a shareable visual) a visitor would drop
+  into a group chat? Do og/social meta exist so a shared link renders
+  as an artifact, not a bare URL?
+
+The brief job records the ORIGINAL site's baseline (`leverBaseline`:
+`{ method, auditedUrl, oneAction, levers: { try, choose, want, return,
+stay, show }, total }`, total = the sum of the six scores, /60). The
+rebuild job re-audits the DELIVERED page with the identical method and
+writes `leverGate` (`{ method, auditedUrl, originalTotal, levers,
+total, fixes: [{ lever, leak, fix }] ranked highest-impact first }`).
+TRY and CHOOSE are the money levers — they must each clear 6 at
+delivery, and the rebuild total must not regress below the baseline.
+Never estimate, soften, or round a score toward a nicer number.
+
 - `submitSocialBuild` refuses a submission with neither an Instagram nor
   a Facebook profile.
 - One queued/claimed job per request per kind; a brief already written
@@ -174,8 +233,11 @@ claim; brief write-back with a wrong contract path; brief write-back
 with a null baseline on a website request; social submit with no social
 profile; rebuild write-back with a failing finish gate; rebuild
 write-back scoring below baseline / below the 80 bar; rebuild write-back
-missing `sitemap.xml` or FAQPage schema) — each must refuse with the
-real reason.
+missing `sitemap.xml` or FAQPage schema; brief write-back with a null
+6-Lever baseline on a website request; brief write-back whose 6-Lever
+total is not the sum of its scores; rebuild write-back with a 6-Lever
+total below the recorded baseline; rebuild write-back with TRY or
+CHOOSE under 6) — each must refuse with the real reason.
 
 ## Step 5 — Client
 
@@ -195,9 +257,11 @@ fetches or builds anything itself. Submission (`submitRebuild` or
 executor immediately on the member's tap (instant dispatch, dedupe one
 job per request per kind); the `award-rebuild-drain` cron (action
 `drainQueue`, every 30m) is the backstop only. The executor's brief job
-runs the seo-gaps baseline scan (website lane) and its rebuild job
+runs the seo-gaps baseline scan AND the 6-Lever baseline audit
+(website lane) and its rebuild job
 builds with the bundled Website Sniper engine, runs the Sniper
-self-audit + the seo-gaps re-scan, and writes back both gate records. The executor works one job to a write-back before claiming the
+self-audit + the seo-gaps re-scan + the 6-Lever re-audit of the
+delivered page, and writes back all three gate records. The executor works one job to a write-back before claiming the
 next, retries transient Space-worker errors (~60s, up to 3×, read back
 before retrying a write whose outcome is unknown), and writes failures
 honestly via `recordJobFailure` — never inventing site content, winners,
@@ -230,19 +294,23 @@ From a clean state, on the owner's own site:
    `submitSocialBuild` — name, niche, Instagram and/or Facebook,
    optional Google Business, city, highlights — and run the social-lane
    brief/rebuild per `EXECUTOR.md`: capture from the socials only, no
-   baseline, the absolute 80/100 bar at delivery, no before/after
+   baselines, the absolute bars at delivery (80/100 SEO, 36/60
+   6-Lever with TRY and CHOOSE at or above 6), no before/after
    slider.)*
 2. Run the brief job per `EXECUTOR.md` § brief: capture the live site
    (fetch + band map, facts only from the fetched page), **scan the
-   original with the bundled seo-gaps scanner and record the baseline**,
+   original with the bundled seo-gaps scanner and record the baseline,
+   and audit the original with the 6-Lever Obsession Audit and record
+   the 6-Lever baseline (six lever scores with evidence + exact leak,
+   the ONE action, total /60)**,
    take the full-page BEFORE screenshot at 1280 wide and store it with
    the delivery assets, shortlist exactly 3 Awwwards winners in the niche
    with design DNA verified live (drop any winner that cannot be
    verified and name the gap), load the Design Engine (Step 7 files +
    two-pass critique, recorded), write the cited brief via
    `recordBriefResult`. Read back: status `brief-ready`, capture +
-   references + brief + Design Engine provenance + SEO baseline all on
-   the record.
+   references + brief + Design Engine provenance + SEO baseline +
+   6-Lever baseline all on the record.
    **This is the first win — the cited design brief, free, before any
    payment. Show it to the owner.**
 3. Owner approves the brief (`approveBrief`). Read back: status
@@ -256,8 +324,12 @@ From a clean state, on the owner's own site:
    (5 widths, WCAG AA, axe-core, real-details-only, kit-tokens-only,
    banned-defaults-absent), run the Sniper self-audit (zero core
    failures) and the seo-gaps re-scan — the rebuild must score at or
-   above the baseline — fixing and re-running until every required
-   check in BOTH gates passes, complete the agent
+   above the baseline, re-audit the delivered page with the 6-Lever
+   Obsession Audit — total at or above the original's 6-Lever
+   baseline, TRY and CHOOSE each at or above 6 (social lane: total at
+   or above the absolute 36/60 bar, TRY and CHOOSE each at or above
+   6) — fixing and re-running until every required
+   check in ALL THREE gates passes, complete the agent
    handoff (per-rebuild `BUILD-PROMPT.md` from
    `templates/per-rebuild-BUILD-PROMPT.template.md`, filled from this
    rebuild's record only + "Take it to your agent" section + downloadable
@@ -265,7 +337,7 @@ From a clean state, on the owner's own site:
    then the record — companion files reachable beside it) on the owner's
    static host / temp lane (or the engine's Cloudflare Pages deploy),
    and write back via `recordRebuildResult`. Read back: status `ready`,
-   `deliveryUrl` returns 200, verify score + both gate records match
+   `deliveryUrl` returns 200, verify score + all three gate records match
    the page.
 5. Verify the delivery page live: slider images load, companion files
    return 200 at `<delivery-root>/sitemap.xml` etc., the handoff

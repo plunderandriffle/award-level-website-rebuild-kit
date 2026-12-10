@@ -21,6 +21,8 @@ export const rebuildRequests = sqliteTable("rebuild_requests", {
   finishGateJson: text("finish_gate_json"),
   seoBaselineJson: text("seo_baseline_json"),
   seoGateJson: text("seo_gate_json"),
+  leverBaselineJson: text("lever_baseline_json"),
+  leverGateJson: text("lever_gate_json"),
   approvedAt: integer("approved_at", { mode: "timestamp_ms" }),
   approvalNote: text("approval_note"),
   rejectedAt: integer("rejected_at", { mode: "timestamp_ms" }),

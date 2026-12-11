@@ -14,6 +14,11 @@
 > described here are gated on the owner's approval, and keys enter only
 > through secure entry (this kit carries key names only, never values).
 
+> **See the build first:** open and view every image in `screenshots/`
+> (captions in `screenshots/README.md`) BEFORE building, and match your
+> finished build against them view by view — desktop and mobile home
+> included.
+
 You are the recipient's own agent — usually their Muse — with no house
 context. This prompt rebuilds the Award-Level Website Rebuild Space in your
 owner's account, on their keys. Read this whole prompt before touching

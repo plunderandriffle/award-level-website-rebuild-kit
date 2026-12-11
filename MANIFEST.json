@@ -1,8 +1,8 @@
 {
   "repo": "plunderandriffle/award-level-website-rebuild-kit",
   "version": "1.2.0",
-  "generated": "2026-12-09",
-  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. v1.2.0: source/ re-exported verbatim from the live Award-Level Website Rebuild Space on 2026-12-09 \u2014 migrations 0001-0006 (0004 SEO baseline + gate, 0005 no-website social lane, 0006 6-Lever baseline + gate), 12 actions incl. submitSocialBuild, recordBriefResult carrying leverBaseline and recordRebuildResult requiring leverGate, space.json matching live (backstop 30m). Documented kit deviations (README \"Kit deviations\"): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz), drizzle meta/ journal not carried, bundled skills carry the seo-gaps scanner script but not house retest tooling, frontend-design skill.yaml restates its frontmatter. No owner rows travel: no app.db, no test rows, no seed data. Recompute and compare before relying on a copy.",
+  "generated": "2026-12-11",
+  "note": "sha256 + byte size for every file in this repo except MANIFEST.json itself. v1.2.0: source/ re-exported verbatim from the live Award-Level Website Rebuild Space on 2026-12-09 \u2014 migrations 0001-0006 (0004 SEO baseline + gate, 0005 no-website social lane, 0006 6-Lever baseline + gate), 12 actions incl. submitSocialBuild, recordBriefResult carrying leverBaseline and recordRebuildResult requiring leverGate, space.json matching live (backstop 30m). Documented kit deviations (README \"Kit deviations\"): vendored SDK (source/package.json -> file:./vendor/space-sdk.tgz), drizzle meta/ journal not carried, bundled skills carry the seo-gaps scanner script but not house retest tooling, frontend-design skill.yaml restates its frontmatter. No owner rows travel: no app.db, no test rows, no seed data. Recompute and compare before relying on a copy. Screenshots refreshed 2026-12-11: shell home desktop+mobile added (2026-12-10 audit render), delivery full-page palette-compressed, captions + view-first pointers updated; no source changes.",
   "files": {
     "ACTIONS.md": {
       "sha256": "3d836da7b5a8d7c370ba7bfb010b6fd367fff9641c4b205f3b09931365e26966",
@@ -13,8 +13,8 @@
       "bytes": 10744
     },
     "BUILD-PROMPT.md": {
-      "sha256": "9e68963181ca6a8e9e68ed306a988aea147b8191d63a78edc9f65f246ca6aa83",
-      "bytes": 20940
+      "sha256": "5b717c900339ff7ebec2d4f6b1cf93d701311aae665f12da961fc4889f9cc6cf",
+      "bytes": 21167
     },
     "EXECUTOR.md": {
       "sha256": "af3e6a9bea541a6359c8c86d596215c980a21ef792622c70162c43b5503a60e6",
@@ -29,8 +29,8 @@
       "bytes": 3779
     },
     "README.md": {
-      "sha256": "1db78e3f9d6e914c52a31e9c38bff7f802a0114f8cfca66de3184c4f65685302",
-      "bytes": 29524
+      "sha256": "eb9b62c745268704ca701f9f8502460e776b8e414df83e16bf393c56fa4dbdf9",
+      "bytes": 29816
     },
     "SCHEMA.md": {
       "sha256": "427f5f2bfbee6fd06a7bd11ef4f11ce7a4013932d1790591475166b22e65fcfd",
@@ -41,20 +41,28 @@
       "bytes": 6
     },
     "screenshots/README.md": {
-      "sha256": "844e46f3b4ef6b6ac2165647c9a3edda0387895c7c75c3bb1851194606060c92",
-      "bytes": 1625
+      "sha256": "15413af9481086f706acedeab1b14cf9d7c3023461145ed896f2042984e5dfd7",
+      "bytes": 2097
     },
     "screenshots/delivery-desktop-1280.png": {
       "sha256": "c34fa886b6d31285aab774f5763155ed3269d64481169d49c92dddb07f5cf3a8",
       "bytes": 130080
     },
     "screenshots/delivery-desktop-full.png": {
-      "sha256": "738de99dbcccbe3bdd5232c14b0aa98e2f58d97b5bfc0b0d9071aa4d20356735",
-      "bytes": 1926791
+      "sha256": "bb3946abfbfe55c32b6be9efede67a4b3759d7c69128ed763c1a5fb2a8fc69d9",
+      "bytes": 729366
     },
     "screenshots/delivery-mobile-390.png": {
       "sha256": "5523729b5b899a746bfd7eedc1dabfef154b6d86cc027ab1186f2370e5d179ee",
       "bytes": 69943
+    },
+    "screenshots/home-desktop.png": {
+      "sha256": "b29b095f24b8a325b3ada733aa7b64e8a5efd1b58327a350efd2392df5567c72",
+      "bytes": 132673
+    },
+    "screenshots/home-mobile.png": {
+      "sha256": "b90c5f0246c2120eddcd0de21b0ecd6a855c695447d9d89b5015e7ca2b5a432e",
+      "bytes": 193768
     },
     "skills/design-engine/SKILL.md": {
       "sha256": "815adf5b1b07629a49189db38f6b05864298f846c879a326eca70f8049943fdd",

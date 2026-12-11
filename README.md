@@ -14,6 +14,11 @@
 > described here are gated on the owner's approval, and keys enter only
 > through secure entry (this kit carries key names only, never values).
 
+> **See the build first:** open and view every image in `screenshots/`
+> (captions in `screenshots/README.md`) BEFORE building, and match your
+> finished build against them view by view — desktop and mobile home
+> included.
+
 **Version 1.2.0** · Repo: `plunderandriffle/award-level-website-rebuild-kit` ·
 **v1.2.0 (2026-12-09)** adds the third blocking delivery gate Dave
 ordered for the Space that evening: the **6-Lever Obsession Audit
@@ -161,7 +166,7 @@ see the header.)
 | `skills/replicate-space/` | Core skill, loadable folder (`SKILL.md` + `skill.yaml`). |
 | `source/` | The Space's working tree: React client, server actions, Drizzle migrations 0001–0006, `space.json`. SDK vendored at `source/vendor/space-sdk.tgz`. |
 | `templates/per-rebuild-BUILD-PROMPT.template.md` | The per-rebuild agent-handoff skeleton the Space ships with every delivery (placeholders filled from that rebuild's record only — now including the SEO gate record and the 6-Lever gate record). |
-| `screenshots/` | Real captures of the live delivered result page (desktop, mobile, full-page) + a README naming the one honest gap. |
+| `screenshots/` | Real captures: Space shell home (desktop + mobile) and the live delivered result page (desktop, mobile, full-page), captioned in `screenshots/README.md`. View them FIRST and match the build against them. |
 | `VERSION` | `1.2.0`. Bumps are new versions, never silent edits to a shipped kit. |
 | `MANIFEST.json` | sha256 + byte size for every content file. Recompute and compare before relying on a copy. |
 
@@ -342,12 +347,11 @@ never a gate on the brief, the rebuild, or the delivery.
   reads Dec 14, 2:33 AM ET. The live page is correct; the record
   understates it by 35 minutes. Refresh the stored expiry when the next
   write-back touches request #1.
-- **Space shell screenshots.** See `screenshots/README.md` — result-view
-  captures are real (pre-v1.1.0 UI); shell home/detail captures were not
-  preserved by the inspection that verified them, and no v1.1.0 UI
-  captures (website/social toggle, SEO gate record) or v1.2.0 UI
-  captures (6-Lever baseline / gate records) are in this kit yet.
-  The exact UI source is in the kit.
+- **Space shell screenshots.** See `screenshots/README.md` — shell home
+  (desktop + mobile, 2026-12-10 audit render, website/social toggle
+  visible) and result-view captures (2026-12-07, pre-v1.1.0 UI) are in
+  the kit. Brief-detail captures (SEO gate record, 6-Lever baseline /
+  gate records) are not in this kit yet; the exact UI source is in the kit.
 - **No real social-lane end-to-end run yet.** The lane's gates were
   proved live in the house Space with test submissions/deliveries
   (2026-12-09, see Live proof above), but no real food-truck (or other
